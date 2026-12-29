@@ -1,0 +1,20 @@
+# Fix NFC getting stuck in cover mode after boot
+#
+# At boot the system asks once whether an NFC cover is attached and stops looking for cards
+# while it does so. The Samsung chip in the A52 gives an empty answer (only status 0x01), and
+# isAuthChipExistBySensor fails with ArrayIndexOutOfBoundsException while reading the first
+# byte. The stop command is then never sent. NFC stays in cover mode and reads no cards, for
+# about 7 seconds on some boots and for hours on others. An empty answer now counts as no
+# answer, so the stop line is reached.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/samsung/accessory/manager/DetachCheck
+Method: isAuthChipExistBySensor()I
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,4 @@
+ if-eqz v0, :cond_60
++array-length v2, v0
++if-eqz v2, :cond_60
+ new-instance v2, Ljava/lang/StringBuilder;

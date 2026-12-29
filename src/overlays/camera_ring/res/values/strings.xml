@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Front camera (logs: cameraId=1, Facing=front). CameraProtectionLoaderImpl returns null when this is empty. -->
+    <string name="config_protectedCameraId" translatable="false">1</string>
+    <!-- A52 punch hole: bounding rect (512,32)-(568,88) at 1080x2400, centre (540,60), radius 28 px.
+         SystemUI strokes the cutout path with camera_protection_stroke_width (37 px) on non-UDC phones,
+         so the ring reaches 28 + 18.5 = 46.5 px. The protection path is a circle of that radius. -->
+    <string name="config_frontBuiltInDisplayCutoutProtection" translatable="false">M 540,13.5 a 46.5,46.5 0 1,0 0,93 a 46.5,46.5 0 1,0 0,-93 Z</string>
+</resources>

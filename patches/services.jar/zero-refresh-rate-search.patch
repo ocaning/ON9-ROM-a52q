@@ -1,0 +1,18 @@
+# Skip the display mode search when no rate is requested
+#
+# When an app does not ask for a screen rate (0.0), the system still looks for a 0 Hz mode. It
+# does not find one and logs an error, about 50 times a minute. The check in the
+# previous S23 software (Android 16) that skips the search for 0 is put back.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/display/mode/DisplayModeDirector$AppRequestObserver
+Method: findModeLocked(IFI)Landroid/view/Display$Mode;
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,5 @@
++const/4 p3, 0x0
++cmpg-float p3, p2, p3
++if-lez p3, :cond_6e
+ sget-boolean p3, Lcom/samsung/android/rune/CoreRune;->FW_VRR_SWITCHABLE:Z
+ if-eqz p3, :cond_6e

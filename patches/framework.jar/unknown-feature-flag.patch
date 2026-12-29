@@ -1,0 +1,14 @@
+# Shorten the unknown feature flag error
+#
+# A full stack dump was logged each time an unknown feature flag in an app manifest was read.
+# A one line warning remains and the result is the same.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: com/android/internal/pm/pkg/component/AconfigFlags
+Method: lambda$getFlagValueFromNewStorage$0(Ljava/lang/String;)Landroid/os/flagging/AconfigPackage;
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-invoke-static {v1, p0, v0}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++invoke-static {v1, p0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I

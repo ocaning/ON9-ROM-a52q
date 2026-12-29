@@ -1,0 +1,14 @@
+# Option to turn on notification priority
+#
+# If the switch is on, the stock notification priority (the highlighted notifications of
+# Android 17) also works on the A52. The value is read once at boot.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/notification/NmRune
+Method: <clinit>()V
+Operation: replace the lines below
+@@ -1 +1,3 @@
++invoke-static {v6}, Lio/on9/Kanca;->bildirimOnceligi(Z)Z
++move-result v6
+ sput-boolean v6, Lcom/android/server/notification/NmRune;->NM_SUPPORT_AI_NOTIFICATION_PRIORITY:Z

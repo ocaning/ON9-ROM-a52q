@@ -1,0 +1,28 @@
+# Show 60 and 90 Hz in the motion smoothness settings
+#
+# The rates in Settings, Motion smoothness are 60 and 90 Hz. The type stays 2 as in stock, so
+# the first option is "Adaptive" (up to 90 Hz) and writes 1, and the second is "Standard" at
+# 60 Hz.
+#
+# Target: system:/system/priv-app/SecSettings/SecSettings.apk
+
+Class: com/samsung/android/settings/display/SecDisplayUtils
+Method: getHighRefreshRateDefaultValue(Landroid/content/Context;I)I
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string v0, "120"
++const-string v0, "90"
+
+Class: com/samsung/android/settings/display/SecDisplayUtils
+Method: getHighRefreshRateSupportedValues(I)[Ljava/lang/String;
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string p0, "24,10,30,48,60,96,120"
++const-string p0, "60,90"
+
+Class: com/samsung/android/settings/display/SecDisplayUtils
+Method: isSupportMaxHS60RefreshRate(I)Z
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string p0, "24,10,30,48,60,96,120"
++const-string p0, "60,90"

@@ -1,0 +1,50 @@
+# The /dev/stune lines come from Android's init.rc, Copyright (C) 2012 The Android Open Source Project,
+# Apache License 2.0 (LICENSES/Apache-2.0.txt). Changed: moved from init to early-init, foreground-boost lines added.
+# ON9: A52 cekirdegi (4.14) one alinan uygulamaya onceligi schedtune ile verir; Android 17 init.rc'si bu gruplari kurmuyor.
+# Gruplar /etc/task_profiles/*_30.json ile birlikte gerekir. Satirlar stok A52 init.rc'sindekilerin aynisidir.
+# early-init: vendor init.target.rc bu gruplara "on init" icinde yazdigi icin klasorler ondan once kurulmali.
+on early-init
+    mkdir /dev/stune/foreground
+    mkdir /dev/stune/background
+    mkdir /dev/stune/top-app
+    mkdir /dev/stune/rt
+    mkdir /dev/stune/nnapi-hal
+    chown system system /dev/stune
+    chown system system /dev/stune/foreground
+    chown system system /dev/stune/background
+    chown system system /dev/stune/top-app
+    chown system system /dev/stune/rt
+    chown system system /dev/stune/nnapi-hal
+    chown system system /dev/stune/tasks
+    chown system system /dev/stune/foreground/tasks
+    chown system system /dev/stune/background/tasks
+    chown system system /dev/stune/top-app/tasks
+    chown system system /dev/stune/rt/tasks
+    chown system system /dev/stune/nnapi-hal/tasks
+    chown system system /dev/stune/cgroup.procs
+    chown system system /dev/stune/foreground/cgroup.procs
+    chown system system /dev/stune/background/cgroup.procs
+    chown system system /dev/stune/top-app/cgroup.procs
+    chown system system /dev/stune/rt/cgroup.procs
+    chown system system /dev/stune/nnapi-hal/cgroup.procs
+    chmod 0664 /dev/stune/tasks
+    chmod 0664 /dev/stune/foreground/tasks
+    chmod 0664 /dev/stune/background/tasks
+    chmod 0664 /dev/stune/top-app/tasks
+    chmod 0664 /dev/stune/rt/tasks
+    chmod 0664 /dev/stune/nnapi-hal/tasks
+    chmod 0664 /dev/stune/cgroup.procs
+    chmod 0664 /dev/stune/foreground/cgroup.procs
+    chmod 0664 /dev/stune/background/cgroup.procs
+    chmod 0664 /dev/stune/top-app/cgroup.procs
+    chmod 0664 /dev/stune/rt/cgroup.procs
+    chmod 0664 /dev/stune/nnapi-hal/cgroup.procs
+    write /dev/stune/nnapi-hal/schedtune.boost 1
+    write /dev/stune/nnapi-hal/schedtune.prefer_idle 1
+
+# A52 vendor'i foreground-boost'ta yalniz "tasks" dosyasini system'e veriyor; yeni libprocessgroup "cgroup.procs" kullanir.
+on post-fs
+    chown system system /dev/cpuset/foreground-boost/cgroup.procs
+    chmod 0664 /dev/cpuset/foreground-boost/cgroup.procs
+    chown system system /dev/stune/foreground-boost/cgroup.procs
+    chmod 0664 /dev/stune/foreground-boost/cgroup.procs

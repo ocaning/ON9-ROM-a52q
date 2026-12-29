@@ -1,0 +1,14 @@
+# Do not declare a secure element in the system service
+#
+# The A52 (SM-A525F) has no embedded secure element (eSE) chip. When the product code is
+# empty, the S23 code assumes there is one and declares the feature.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/SystemConfig
+Operation: replace the lines below
+@@ -1,3 +1,3 @@
+ :cond_4b4
+-move v13, v6
++move v13, v11
+ goto :goto_4b7

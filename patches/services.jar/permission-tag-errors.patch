@@ -1,0 +1,36 @@
+# Drop permission tag errors for two expected cases
+#
+# In the permission record, an empty tag and the system's own "VCN" tag were logged as errors
+# at every use because they are not in the manifest. The line is skipped only in these two
+# cases. The result of the check is the same and other tags are still logged.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/appop/AppOpsService
+Method: verifyAndGetBypass(IILjava/lang/String;Ljava/lang/String;ZLjava/lang/String;Z)Lcom/android/server/appop/AppOpsService$PackageVerificationResult;
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,14 @@
+ if-eqz v20, :cond_1c8
++invoke-static {v4}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
++move-result v2
++if-nez v2, :cond_on9v
++const-string v2, "android"
++invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++move-result v2
++if-eqz v2, :cond_on9y
++const-string v2, "VCN"
++invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++move-result v2
++if-nez v2, :cond_on9v
++:cond_on9y
+ new-instance v2, Ljava/lang/StringBuilder;
+
+Class: com/android/server/appop/AppOpsService
+Method: verifyAndGetBypass(IILjava/lang/String;Ljava/lang/String;ZLjava/lang/String;Z)Lcom/android/server/appop/AppOpsService$PackageVerificationResult;
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,3 @@
++:cond_on9v
+ move v13, v9
+ :cond_1e2

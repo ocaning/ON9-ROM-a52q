@@ -1,0 +1,13 @@
+# Drop a developer warning for calls from system apps
+#
+# When a system app sends a broadcast without naming a user, the stock code logs a line meant
+# only to warn the developer and scans the call chain, more than 900 times in 30 minutes. It
+# does not affect behaviour and has been removed.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: android/app/ContextImpl
+Method: warnIfCallingFromSystemProcess()V
+Operation: replace the whole method body with the lines below
++.locals 0
++return-void

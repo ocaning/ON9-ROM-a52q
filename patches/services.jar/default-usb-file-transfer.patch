@@ -1,0 +1,23 @@
+# Use file transfer as the default USB mode
+#
+# If no default USB mode has been chosen, file transfer opens when a cable is plugged in while
+# the screen is on (Android Auto needs this too). While the phone is locked it is off, as in
+# stock.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/usb/UsbDeviceManager$UsbHandler
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,2 @@
+-const-string v0, ""
++const-string v0, "mtp"
+ invoke-interface {p4, p5, v0}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+Class: com/android/server/usb/UsbDeviceManager$UsbHandler
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,2 @@
+-const-string v4, ""
++const-string v4, "mtp"
+ invoke-interface {v3, v0, v4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;

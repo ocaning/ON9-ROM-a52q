@@ -1,0 +1,11 @@
+# ON9 acilis kaydi (yalniz telefonda /cache/on9 altina yazar)
+service on9_kayit /system/bin/sh /system/etc/on9_kayit.sh
+    user root
+    group root system cache log readproc
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on post-fs
+    mkdir /cache/on9 0770 system cache
+    start on9_kayit

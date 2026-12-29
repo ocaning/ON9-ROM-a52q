@@ -1,0 +1,18 @@
+# Fix a freeze with native services in an app zygote
+#
+# An app that asks for nativeService and useAppZygote together (some games and ads) locks the
+# system for 60 seconds and restarts the phone. This is a fault in the stock S23 software.
+# Only this combination is started directly through the native zygote path. Managed app
+# zygotes, such as the one in Chrome, stay stock.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/am/ProcessList
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,5 @@
+ if-eqz v18, :cond_35b
++iget-object v4, v2, Lcom/android/server/am/ProcessRecord;->mHostingRecord:Lcom/android/server/am/HostingRecord;
++iget-boolean v4, v4, Lcom/android/server/am/HostingRecord;->mIsNativeService:Z
++if-nez v4, :cond_35b
+ move-object v4, v3

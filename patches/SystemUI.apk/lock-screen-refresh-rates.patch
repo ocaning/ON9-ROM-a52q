@@ -1,0 +1,13 @@
+# Use 60 and 90 Hz on the lock screen
+#
+# The refresh rate list of the lock screen becomes 60 and 90. The stock setting that reports
+# lock screen touches to the power manager stays on, because the adaptive rate needs it to go
+# up to 90 Hz while scrolling.
+#
+# Target: system:/system/system_ext/priv-app/SystemUI/SystemUI.apk
+
+Class: com/android/systemui/keyguard/KeyguardViewMediatorHelperImpl$$ExternalSyntheticLambda0
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string p0, "24,10,30,48,60,96,120"
++const-string p0, "60,90"

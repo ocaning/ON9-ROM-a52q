@@ -1,0 +1,20 @@
+# Fix a power menu crash when window blur is off
+#
+# When window blur is off, the power menu has no background view. The stock code uses it
+# without checking and crashes SystemUI.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: com/samsung/android/globalactions/presentation/view/SamsungGlobalActionsAnimator
+Method: getDefaultAnimatorSet(Z)Landroid/animation/AnimatorSet;
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,8 @@
+ iget-object v7, p0, Lcom/samsung/android/globalactions/presentation/view/SamsungGlobalActionsAnimator;->mBackgroundView:Landroid/view/ViewGroup;
++if-nez v7, :on9_var
++new-array p1, v4, [Landroid/animation/Animator;
++aput-object v1, p1, v8
++invoke-virtual {v0, p1}, Landroid/animation/AnimatorSet;->playTogether([Landroid/animation/Animator;)V
++return-object v0
++:on9_var
+ invoke-virtual {v7}, Landroid/view/ViewGroup;->getBackground()Landroid/graphics/drawable/Drawable;

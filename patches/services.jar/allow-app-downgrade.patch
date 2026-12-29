@@ -1,0 +1,16 @@
+# Option to install an older app version
+#
+# If the switch is on, an older version of an app can be installed over the current one. APEX
+# modules, and versions below the factory version of a system app, stay under the stock rule.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/pm/PackageManagerService
+Method: verifyReplacingVersionCode(Landroid/content/pm/PackageInfoLite;JI)Landroid/util/Pair;
+Operation: replace the lines below
+Places: 2
+@@ -1,2 +1,4 @@
+ invoke-static {v3, v0}, Lcom/android/server/pm/PackageManagerServiceUtils;->isDowngradePermitted(IZ)Z
+ move-result v0
++invoke-static {v0}, Lio/on9/Kanca;->surumDusurme(Z)Z
++move-result v0

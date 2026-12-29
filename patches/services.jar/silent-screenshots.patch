@@ -1,0 +1,20 @@
+# Option to stop reporting screenshots to apps
+#
+# If the switch is on, apps are not told that a screenshot was taken (an empty list is
+# returned).
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/wm/WindowManagerService
+Method: notifyScreenshotListeners(I)Ljava/util/List;
+Operation: replace the lines below
+@@ -1,2 +1,9 @@
+ move-result v0
+ if-eqz v0, :cond_57
++invoke-static {}, Lio/on9/Kanca;->goruntuSessiz()Z
++move-result v0
++if-eqz v0, :cond_on9a
++new-instance p0, Ljava/util/ArrayList;
++invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
++return-object p0
++:cond_on9a

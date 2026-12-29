@@ -1,0 +1,27 @@
+# Set the panel type to switchable 60 and 90 Hz
+#
+# The A52 panel is type 1 (switches between 60 and 90 Hz) and the S23 panel is type 2
+# (seamless 1 to 120 Hz). CoreRune derives the switchable mode (FW_VRR_SWITCHABLE) and the
+# seamless mode (FW_VRR_SEAMLESS) from this number. The values are those of the stock A52
+# software (Android 14). The low brightness and ambient light thresholds are empty, as they
+# are there.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: com/samsung/android/rune/CoreRune
+Operation: replace the lines below
+@@ -1,3 +1,3 @@
+-const-string v0, "2"
++const-string v0, "1"
+ invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ move-result v2
+
+Class: com/samsung/android/hardware/display/RefreshRateConfig
+Method: getMainInstance()Lcom/samsung/android/hardware/display/RefreshRateConfig;
+Operation: replace the lines below
+@@ -1,3 +1,2 @@
+-const-string v3, "84,91"
+-const-string v4, "200,2500"
+-invoke-direct {v0, v3, v4, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++const-string v3, ""
++invoke-direct {v0, v3, v3, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

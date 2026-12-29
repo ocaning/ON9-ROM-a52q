@@ -1,0 +1,9 @@
+# Kurulumu bitmis telefonda (OTA sonrasi) Samsung kurulum sihirbazi "yazilim guncellendi" akisini acmasin; temiz kurulumda ozellikler bos, sihirbaz normal calisir.
+on property:ro.persistent_properties.ready=true && property:persist.sys.setupwizard=FINISH
+    setprop persist.sys.setupwizard.sep_ver ${ro.build.version.sep}
+
+on property:ro.persistent_properties.ready=true && property:persist.sys.setupwizard.user_setup_complete=true
+    setprop persist.sys.setupwizard.sep_ver ${ro.build.version.sep}
+
+on property:ro.persistent_properties.ready=true && property:persist.sys.device_provisioned=1
+    setprop persist.sys.setupwizard.sep_ver ${ro.build.version.sep}

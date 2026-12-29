@@ -1,0 +1,13 @@
+# Set the default motion smoothness for a 90 Hz panel
+#
+# This is the motion smoothness setting written at first boot. The highest rate is 90, the
+# type stays 2 as in stock, and the default becomes adaptive (1).
+#
+# Target: system:/system/priv-app/SettingsProvider/SettingsProvider.apk
+
+Class: com/android/providers/settings/DatabaseHelper
+Method: loadRefreshRateMode(Landroid/database/sqlite/SQLiteStatement;Ljava/lang/String;)V
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string v2, "120"
++const-string v2, "90"

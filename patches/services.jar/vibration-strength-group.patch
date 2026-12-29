@@ -1,0 +1,23 @@
+# Hide the vibration strength slider that does nothing
+#
+# The A52 vibration motor only turns on and off. If strength control is not supported, the
+# group is reported as 1 at most, so Settings does not show a slider that does not work.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/vibrator/VibratorManagerService
+Method: getSupportedVibratorGroup()I
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,11 @@
++iget-object v0, p0, Lcom/android/server/vibrator/VibratorController;->mVibratorInfo:Landroid/os/VibratorInfo;
+ iget p0, p0, Lcom/android/server/vibrator/VibratorController;->mVibratorGroup:I
++if-eqz v0, :on9_son
++invoke-virtual {v0}, Landroid/os/VibratorInfo;->hasAmplitudeControl()Z
++move-result v0
++if-nez v0, :on9_son
++const/4 v0, 0x1
++if-le p0, v0, :on9_son
++move p0, v0
++:on9_son
+ return p0

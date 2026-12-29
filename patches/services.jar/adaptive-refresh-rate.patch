@@ -1,0 +1,39 @@
+# Let the screen rate move between 60 and 90 Hz
+#
+# The screen rate is adaptive: 90 Hz while something moves and 60 Hz when it stops. On a 60/90
+# Hz (type 1) panel the S23 code turns rate switching off and locks the range to 90-90. The
+# switching type is now "within the same group" (1), the range stays 60 to 90 and
+# SurfaceFlinger picks the rate. The brightness observer, which never started on type 1, now
+# starts and listens to brightness events. On a dark screen switching stops and the rate stays
+# at 90 Hz (the thresholds are in framework-res__on9_ekran_hizi.apk).
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/display/mode/DisplayModeDirector
+Method: <init>(Landroid/content/Context;Lcom/android/server/display/DisplayManagerService$DisplayManagerHandler;Lcom/android/server/display/feature/DisplayManagerFlags;Lcom/android/server/display/DisplayManagerService$$ExternalSyntheticLambda4;Lcom/android/server/display/ModeRequestManager;)V
+Operation: replace the lines below
+Places: 1
+@@ -1,3 +1,3 @@
+ sget-boolean v7, Lcom/samsung/android/rune/CoreRune;->FW_VRR_SEAMLESS:Z
+ if-nez v7, :cond_3f
+-move v7, v6
++move v7, v8
+
+Class: com/android/server/display/mode/DisplayModeDirector
+Method: start(Landroid/hardware/SensorManager;)V
+Operation: replace the lines below
+Places: 1
+@@ -1,3 +1,3 @@
+ if-eqz v0, :cond_18b
+-sget-boolean v0, Lcom/samsung/android/rune/CoreRune;->FW_VRR_SEAMLESS:Z
++sget-boolean v0, Lcom/samsung/android/rune/CoreRune;->FW_VRR_POLICY:Z
+ if-eqz v0, :cond_283
+
+Class: com/android/server/display/mode/DisplayModeDirector
+Method: start(Landroid/hardware/SensorManager;)V
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,2 @@
+ :cond_278
+-const-wide/16 v3, 0x4
++const-wide/16 v3, 0x24

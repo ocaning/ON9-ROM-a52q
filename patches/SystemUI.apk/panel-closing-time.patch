@@ -1,0 +1,24 @@
+# Shorten the panel closing animation
+#
+# The quick panel and the notification panel close in half of the stock time (300 ms at most).
+#
+# Target: system:/system/system_ext/priv-app/SystemUI/SystemUI.apk
+
+Class: com/android/systemui/shade/NotificationPanelViewController
+Method: flingToHeight(FZFFZ)V
+Operation: replace the lines below
+Places: 1
+@@ -1,5 +1,12 @@
+ const/4 v3, -0x1
+-if-eq v1, v3, :cond_264
++if-eq v1, v3, :on9_yari
+ int-to-long v3, v1
++goto :on9_yaz
++:on9_yari
++invoke-virtual {v2}, Landroid/animation/ValueAnimator;->getDuration()J
++move-result-wide v3
++const/4 v1, 0x1
++shr-long/2addr v3, v1
++:on9_yaz
+ invoke-virtual {v2, v3, v4}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
+ :cond_264

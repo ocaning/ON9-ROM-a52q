@@ -1,0 +1,18 @@
+# Turn off sound coupled vibration
+#
+# The A52 vibration motor does not play vibration coupled to sound (ACH ringtones). The value
+# is off in the stock A36 (Android 17) and stock A52 (Android 14) software.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: com/samsung/android/vibrator/VibRune
+Operation: replace the lines below
+@@ -1 +1 @@
+-.field public static final blacklist SUPPORT_ACH:Z = true
++.field public static final blacklist SUPPORT_ACH:Z = false
+
+Class: com/samsung/android/audio/Rune
+Operation: replace the lines below
+@@ -1 +1 @@
+-sput-boolean v2, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_SUPPORT_ACH_RINGTONE:Z
++sput-boolean v1, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_SUPPORT_ACH_RINGTONE:Z

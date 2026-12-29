@@ -1,0 +1,17 @@
+# Set the microphone layout version for the A52
+#
+# The stock A52 (Android 14) and A36 (Android 17) value is 07010. The S23 value is 08020.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: com/samsung/android/camera/mic/SemMultiMicManager
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string v1, "08020"
++const-string v1, "07010"
+
+Class: com/samsung/android/camera/mic/SemMultiMicManager
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string v0, "08020"
++const-string v0, "07010"

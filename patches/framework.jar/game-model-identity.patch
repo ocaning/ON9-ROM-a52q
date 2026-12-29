@@ -1,0 +1,34 @@
+# Option to show a chosen phone model to chosen games
+#
+# Games the user picks see the phone model the user picks. This is off by default. Only the
+# MODEL, DEVICE and PRODUCT fields of that process are written, while the app starts and
+# before its own code runs. For this, final is removed from the three fields. Their values are
+# read at startup anyway and are not compile time constants. The build fingerprint and
+# verification fields stay stock.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: android/os/Build
+Operation: replace the lines below
+@@ -1 +1 @@
+-.field public static final whitelist MODEL:Ljava/lang/String;
++.field public static whitelist MODEL:Ljava/lang/String;
+
+Class: android/os/Build
+Operation: replace the lines below
+@@ -1 +1 @@
+-.field public static final whitelist DEVICE:Ljava/lang/String;
++.field public static whitelist DEVICE:Ljava/lang/String;
+
+Class: android/os/Build
+Operation: replace the lines below
+@@ -1 +1 @@
+-.field public static final whitelist PRODUCT:Ljava/lang/String;
++.field public static whitelist PRODUCT:Ljava/lang/String;
+
+Class: android/app/ActivityThread
+Method: handleBindApplication(Landroid/app/ActivityThread$AppBindData;)V
+Operation: insert the lines below at the start of the method
++move-object/from16 v0, p0
++iget-object v0, v0, Landroid/app/ActivityThread;->mCoreSettings:Landroid/os/Bundle;
++invoke-static {v0}, Lio/on9/Kanca;->kimlikAl(Landroid/os/Bundle;)V

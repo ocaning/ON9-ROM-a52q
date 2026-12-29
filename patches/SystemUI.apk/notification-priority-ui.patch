@@ -1,0 +1,16 @@
+# Show the highlighted notifications section
+#
+# This is the screen side of the notification priority option
+# (services.jar/notification-priority.patch). The same switch opens the highlighted
+# notifications section in SystemUI.
+#
+# Target: system:/system/system_ext/priv-app/SystemUI/SystemUI.apk
+
+Class: com/android/systemui/NotiRune
+Method: <clinit>()V
+Operation: replace the lines below
+@@ -1,2 +1,4 @@
++invoke-static {v0}, Lio/on9/Kanca;->bildirimOnceligi(Z)Z
++move-result v0
+ sput-boolean v0, Lcom/android/systemui/NotiRune;->NOTI_SUPPORT_NOTIFICATION_HIGHLIGHT:Z
+ sput-boolean v0, Lcom/android/systemui/NotiRune;->NOTI_HIGHLIGHTS:Z

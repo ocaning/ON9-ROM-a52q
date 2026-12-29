@@ -1,0 +1,27 @@
+# Option to hide developer options from user apps
+#
+# If the switch is on, developer options and USB or wireless debugging look turned off to the
+# apps that the user installed. The real state does not change.
+#
+# Target: system:/system/priv-app/SettingsProvider/SettingsProvider.apk
+
+Class: com/android/providers/settings/SettingsProvider
+Method: getEffectiveValue(Lcom/android/providers/settings/SettingsState$Setting;Landroid/util/ArrayMap;)Ljava/lang/String;
+Operation: insert the lines below at the start of the method
++if-eqz p0, :cond_on9a
++invoke-virtual {p0}, Lcom/android/providers/settings/SettingsState$Setting;->getName()Ljava/lang/String;
++move-result-object v0
++invoke-static {v0}, Lio/on9/Kanca;->ayarOrtusu(Ljava/lang/String;)Ljava/lang/String;
++move-result-object v0
++if-eqz v0, :cond_on9a
++return-object v0
++:cond_on9a
+
+Class: com/android/providers/settings/SettingsProvider
+Method: packageValueForCallResult(ILjava/lang/String;IILcom/android/providers/settings/SettingsState$Setting;Z)Landroid/os/Bundle;
+Operation: replace the lines below
+@@ -1,2 +1,4 @@
+ invoke-virtual {p5}, Lcom/android/providers/settings/SettingsState$Setting;->getValue()Ljava/lang/String;
+ move-result-object p1
++invoke-static {p2, p1}, Lio/on9/Kanca;->ayarOrtusu(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++move-result-object p1

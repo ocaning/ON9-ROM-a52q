@@ -1,0 +1,14 @@
+# Check whether the radio is on during shutdown
+#
+# The old modem interface of the A52 shows the slot as available again during shutdown, so
+# shutdown waited 12 seconds. The check now looks at whether the radio is on.
+#
+# Target: system:/system/priv-app/TeleService/TeleService.apk
+
+Class: com/android/phone/PhoneInterfaceManager
+Method: needMobileRadioShutdown()Z
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-invoke-virtual {v3}, Lcom/android/internal/telephony/Phone;->isRadioAvailable()Z
++invoke-virtual {v3}, Lcom/android/internal/telephony/Phone;->isRadioOn()Z

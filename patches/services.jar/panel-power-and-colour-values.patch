@@ -1,0 +1,29 @@
+# Set the panel power and colour constants to the A52 values
+#
+# The S23 panel constants in the system service are set to the stock A52 (Android 14) values.
+# The automatic brightness type is 3, reporting the screen state to the battery driver is on
+# (Android 11 vendor), and the colour engine capability mask is 37905.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/power/PowerManagerUtil
+Method: <clinit>()V
+Operation: replace the lines below
+@@ -1,2 +1,2 @@
+-const-string v7, "5"
++const-string v7, "3"
+ invoke-static {v7}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+Class: com/android/server/power/PowerManagerUtil
+Method: <clinit>()V
+Operation: replace the lines below
+@@ -1,2 +1,2 @@
+-const-string v0, "33"
++const-string v0, "30"
+ invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+Class: com/samsung/android/hardware/display/SemMdnieManagerService
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string v4, "65303"
++const-string v4, "37905"

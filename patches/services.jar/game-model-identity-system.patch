@@ -1,0 +1,20 @@
+# Pass the chosen model name to the chosen game
+#
+# This is the system side of the game identity option
+# (framework.jar/game-model-identity.patch). The model name is added to the copy of the
+# settings bundle that goes to the selected game. It is never sent to other apps or to system
+# apps (Google services included). When live blur is on, system apps get a copy of the bundle
+# that carries only the live blur flag.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/am/ActivityManagerService
+Method: attachApplicationLocked(Landroid/app/IApplicationThread;IIJ)V
+Operation: replace the lines below
+@@ -1,3 +1,6 @@
+ move/from16 v39, v25
+ move-object/from16 v25, v41
++move-object/from16 v0, v21
++invoke-static {v3, v0}, Lio/on9/Kanca;->kimlikVer(Landroid/content/pm/ApplicationInfo;Landroid/os/Bundle;)Landroid/os/Bundle;
++move-result-object v21
+ const/4 v0, 0x1

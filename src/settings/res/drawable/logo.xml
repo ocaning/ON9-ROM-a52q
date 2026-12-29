@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- logo_vektor.py üretir, elle değiştirme -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="268dp" android:height="100dp" android:viewportWidth="804" android:viewportHeight="300">
+    <group android:translateX="-238" android:translateY="-170">
+        <group>
+        <clip-path android:pathData="M325.69,170.00H453.49A86.10,86.10 0 0 1 539.59,256.10V383.90A86.10,86.10 0 0 1 453.49,470.00H325.69A86.10,86.10 0 0 1 239.59,383.90V256.10A86.10,86.10 0 0 1 325.69,170.00ZM325.69,222.50A33.60,33.60 0 0 0 292.09,256.10V383.90A33.60,33.60 0 0 0 325.69,417.50H453.49A33.60,33.60 0 0 0 487.09,383.90V256.10A33.60,33.60 0 0 0 453.49,222.50Z" />
+        <path android:pathData="M239.59,170H539.59V470H239.59Z" android:fillColor="#0071FE" />
+        <path android:pathData="M396.19,170A52.5,52.5 0 0 1 448.69,222.5V417.5H330.49A52.5,52.5 0 0 0 382.99,470H539.59V170Z" android:fillColor="#03BCFD" />
+        <path android:pathData="M239.59,320A65.62,65.62 0 1 1 370.83,320A65.62,65.62 0 1 1 239.59,320Z" android:fillColor="#03BCFD" />
+        <path android:pathData="M408.34,320A65.62,65.62 0 1 1 539.58,320A65.62,65.62 0 1 1 408.34,320Z" android:fillColor="#0071FE" />
+        </group>
+        <path android:pathData="M583.09,470V170H645.53L755.59,360.63V170H808.09V470H745.65L635.59,279.37V470Z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M1026.95,320.75L940.78,470H878.34L955.83,335.77Z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M839.41,270.5A100.5,100.5 0 1 1 1040.41,270.5A100.5,100.5 0 1 1 839.41,270.5ZM891.91,270.5A48,48 0 1 0 987.91,270.5A48,48 0 1 0 891.91,270.5Z" android:fillColor="#FFFFFF" android:fillType="evenOdd" />
+    </group>
+</vector>

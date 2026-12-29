@@ -1,0 +1,15 @@
+# Open text editing and Style in the photo editor
+#
+# In the Gallery editor, editing with text and the Style options open only with a newer AI
+# version. The threshold is lowered to the version that the S23 reports.
+#
+# Target: system:/system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk
+
+Class: q4/b
+Method: t()Z
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,2 @@
+-const/16 v1, 0x4f25
++const/16 v1, 0x4f1d
+ if-lt v0, v1, :cond_b

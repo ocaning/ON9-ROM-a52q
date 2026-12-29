@@ -1,0 +1,15 @@
+# Start reading the ON9 keys at boot
+#
+# Once the settings provider is installed, the ON9 keys start to be read in the background.
+# Boot does not wait for it.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/SystemServer
+Method: startOtherServices(Lcom/android/server/utils/TimingsTraceAndSlog;)V
+Operation: replace the lines below
+@@ -1,2 +1,4 @@
+ invoke-virtual {v0}, Lcom/android/server/am/ContentProviderHelper;->installSystemProviders()V
++iget-object v0, v1, Lcom/android/server/SystemServer;->mSystemContext:Landroid/content/Context;
++invoke-static {v0}, Lio/on9/Kanca;->basla(Landroid/content/Context;)V
+ iget-object v0, v1, Lcom/android/server/SystemServer;->mSystemServiceManager:Lcom/android/server/SystemServiceManager;

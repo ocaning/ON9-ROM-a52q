@@ -1,0 +1,15 @@
+# Mark the fingerprint reader as optical in the system service
+#
+# The A52 fingerprint reader is optical (under the screen, reads with light) and the S23
+# reader is ultrasonic. In the system service the ultrasonic flag is fixed to on, while the
+# optical flag is read from the floating_feature file. This flag is the only difference from
+# the stock A36 software (Android 17), which is for an optical reader.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/biometrics/SemBiometricFeature
+Method: <clinit>()V
+Operation: replace the lines below
+@@ -1 +1 @@
+-sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
++sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z

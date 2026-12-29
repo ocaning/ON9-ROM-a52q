@@ -1,0 +1,40 @@
+# Log missing system services as a warning
+#
+# When a service whose hardware the A52 does not have (such as UWB) is requested, the stock
+# code logs this expected state as an error that should never happen. It writes a stack dump
+# and leaves a report on disk each time. The same message stays as a one line warning, and the
+# behaviour does not change.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: android/app/SystemServiceRegistry
+Method: getSystemService(Landroid/app/ContextImpl;Ljava/lang/String;)Ljava/lang/Object;
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-invoke-static {p1, p0}, Landroid/util/Slog;->wtf(Ljava/lang/String;Ljava/lang/String;)I
++invoke-static {p1, p0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+Class: android/app/SystemServiceRegistry
+Method: onServiceNotFound(Landroid/os/ServiceManager$ServiceNotFoundException;)V
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-invoke-static {v2, v0, p0}, Landroid/util/Log;->wtf(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+Class: android/app/SystemServiceRegistry
+Method: onUnknownSystemServiceError(Ljava/lang/String;)V
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-invoke-static {v0, p0}, Landroid/util/Slog;->wtf(Ljava/lang/String;Ljava/lang/String;)I
++invoke-static {v0, p0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+Class: android/app/SystemServiceRegistry$12
+Method: createService(Landroid/app/ContextImpl;)Landroid/os/CustomFrequencyManager;
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-invoke-static {v0, v1}, Landroid/util/Log;->wtf(Ljava/lang/String;Ljava/lang/String;)I
++invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I

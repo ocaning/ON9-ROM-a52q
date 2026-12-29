@@ -1,0 +1,17 @@
+# Skip the log error for the missing dedicated tasks folder
+#
+# Each time recent tasks are saved, an error is logged for the dedicated_tasks folder, which
+# exists only on enterprise phones that use locked tasks. If the folder is missing this now
+# passes silently, and the behaviour is the same.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/wm/TaskPersister
+Operation: replace the lines below
+Places: 1
+@@ -1,5 +1,2 @@
+ if-nez v3, :cond_fb
+-const-string/jumbo v3, "TaskPersister"
+-const-string v4, "File error accessing recents directory (directory doesn\'t exist?)."
+-invoke-static {v3, v4}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;)I
+ goto :goto_107

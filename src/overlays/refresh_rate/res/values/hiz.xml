@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uyarlanır ekran hızında düşük parlaklık koruması (Android'in kendi kuralı, DisplayModeDirector$BrightnessObserver):
+     ekran parlaklığı eşikte ya da altındayken 60/90 geçişi durur, ekran 90 Hz'te kalır; panelin iki hızı arasındaki
+     küçük parlaklık farkı yalnız koyu ekranda göze çarpar. Eşik 0-255 ölçeğinde; stok S23'ün kendi eşiği 84.
+     Always On Display'in basamakları (A52: en çok 55) bunun altında, yani AOD'de hız değişmez.
+     Ortam ışığı -1 = bakılmaz (ışık algılayıcısı bunun için açık tutulmaz). İki dizi aynı uzunlukta olmalı. -->
+<resources>
+    <integer name="config_defaultRefreshRateInZone">90</integer>
+    <integer-array name="config_brightnessThresholdsOfPeakRefreshRate">
+        <item>84</item>
+    </integer-array>
+    <integer-array name="config_ambientThresholdsOfPeakRefreshRate">
+        <item>-1</item>
+    </integer-array>
+</resources>

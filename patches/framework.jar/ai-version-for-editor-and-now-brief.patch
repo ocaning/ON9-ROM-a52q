@@ -1,0 +1,39 @@
+# Report a newer AI version to the photo editor and Now Brief
+#
+# Only these two apps read the AI version as 20261 (20261016 as text), as in my earlier
+# release. With it, Style and text editing also appear in the editor updated from the store,
+# and the Now Brief cards and custom cards open. The threshold patch for the editor in the ROM
+# (PhotoEditor_AIFull.apk/photo-editor-ai-threshold.patch) does not cover the store version.
+# The editor also gets the filter, portrait, best face and HDR values of that release. Other
+# apps read the stock value.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: com/samsung/android/feature/SemFloatingFeature
+Method: getInt(Ljava/lang/String;)I
+Operation: insert the lines below at the start of the method
++invoke-static {p1}, Lio/on9/Kanca;->ozellikSayi(Ljava/lang/String;)I
++move-result v0
++if-eqz v0, :cond_on9a
++return v0
++:cond_on9a
+
+Class: com/samsung/android/feature/SemFloatingFeature
+Method: getString(Ljava/lang/String;)Ljava/lang/String;
+Operation: insert the lines below at the start of the method
++invoke-static {p1}, Lio/on9/Kanca;->ozellik(Ljava/lang/String;)Ljava/lang/String;
++move-result-object v0
++if-eqz v0, :cond_on9a
++return-object v0
++:cond_on9a
+
+Class: com/samsung/android/feature/SemFloatingFeature
+Method: getBoolean(Ljava/lang/String;)Z
+Operation: insert the lines below at the start of the method
++invoke-static {p1}, Lio/on9/Kanca;->ozellik(Ljava/lang/String;)Ljava/lang/String;
++move-result-object v0
++if-eqz v0, :cond_on9a
++invoke-static {v0}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z
++move-result v0
++return v0
++:cond_on9a

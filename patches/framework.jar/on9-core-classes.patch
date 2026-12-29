@@ -1,0 +1,11 @@
+# Add the ON9 core classes
+#
+# These are the io.on9.* classes that the hooks in services, SettingsProvider and SystemUI
+# call. The patched versions of those three files are not installed without this dex, because
+# the boot would stop.
+#
+# Target: system:/system/framework/framework.jar
+
+Classes: io/on9/Anahtar, io/on9/Durum, io/on9/Kanca, io/on9/Sarj, io/on9/Sistem
+Operation: add my own dex file
+The source is in src/core.

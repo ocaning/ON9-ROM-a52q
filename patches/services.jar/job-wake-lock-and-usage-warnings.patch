@@ -1,0 +1,39 @@
+# Log expected job, wake lock and usage states as warnings
+#
+# For background jobs, wake locks and app usage records, the stock code logs an expected state
+# as an error that should never happen. It writes a stack dump and leaves a report on disk
+# each time. The same message stays as a one line warning, and the behaviour does not change.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/job/controllers/BackgroundJobsController
+Method: updateSingleJobRestrictionLocked(Lcom/android/server/job/controllers/JobStatus;JI)Z
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-invoke-static {v1, v0}, Landroid/util/Slog;->wtf(Ljava/lang/String;Ljava/lang/String;)I
++invoke-static {v1, v0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+Class: com/android/server/job/controllers/QuotaController
+Method: maybeScheduleStartAlarmLocked(ILjava/lang/String;I)V
+Operation: replace the lines below
+Places: 2
+@@ -1 +1 @@
+-invoke-static {v8, v0}, Landroid/util/Slog;->wtf(Ljava/lang/String;Ljava/lang/String;)I
++invoke-static {v8, v0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+Class: com/android/server/power/PowerManagerService
+Method: -$$Nest$macquireWakeLockInternal(Lcom/android/server/power/PowerManagerService;Landroid/os/IBinder;IILjava/lang/String;Ljava/lang/String;Landroid/os/WorkSource;Ljava/lang/String;IILandroid/os/IWakeLockCallback;Z)V
+Operation: replace the lines below
+Places: 2
+@@ -1 +1 @@
+-invoke-static {v0, v1}, Landroid/util/Slog;->wtf(Ljava/lang/String;Ljava/lang/String;)I
++invoke-static {v0, v1}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+Class: com/android/server/usage/UsageStatsService
+Method: reportEvent(ILandroid/app/usage/UsageEvents$Event;)V
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-invoke-static {p0, p1}, Landroid/util/Slog;->wtf(Ljava/lang/String;Ljava/lang/String;)I
++invoke-static {p0, p1}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I

@@ -1,0 +1,15 @@
+# Log unprotected system broadcasts as a warning
+#
+# For an unprotected broadcast from the system, the stock code logs an expected state as an
+# error that should never happen. It writes a stack dump and leaves a report on disk each
+# time. The same message stays as a one line warning, and the behaviour does not change.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/am/BroadcastController
+Method: checkBroadcastFromSystem(Landroid/content/Intent;Lcom/android/server/am/ProcessRecord;Ljava/lang/String;IZLjava/util/List;)V
+Operation: replace the lines below
+Places: 2
+@@ -1 +1 @@
+-invoke-static {p5, p0, p1}, Landroid/util/Log;->wtf(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++invoke-static {p5, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I

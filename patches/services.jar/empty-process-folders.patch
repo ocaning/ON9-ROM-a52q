@@ -1,0 +1,19 @@
+# Remove empty process folders found by the app freezer
+#
+# The app freezer rereads the empty cgroup folders left by dead processes at every scan and
+# logs a warning (1314 lines in 90 minutes, 34 folders). The folder is now deleted, which ends
+# the build-up and the repeated reads.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/am/FreecessController
+Method: getAllRunningPackagePids(IZLjava/util/ArrayList;Ljava/util/ArrayList;)V
+Operation: replace the lines below
+@@ -1,4 +1,3 @@
+-const-string/jumbo v0, "getAllRunningPackagePids: Failed to read pid from "
+-invoke-virtual {v0, v12}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+-move-result-object v0
+-invoke-static {v7, v0}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
++invoke-virtual {v13}, Ljava/lang/Integer;->intValue()I
++move-result v0
++invoke-static {v12, v0}, Lio/on9/Kanca;->bosSurec(Ljava/lang/String;I)V

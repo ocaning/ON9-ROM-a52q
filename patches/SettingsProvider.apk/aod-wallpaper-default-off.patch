@@ -1,0 +1,14 @@
+# Start with the Always On Display wallpaper turned off
+#
+# Always On Display with the wallpaper starts turned off because it uses battery. The user can
+# turn it on in Samsung's own Always On Display setting.
+#
+# Target: system:/system/priv-app/SettingsProvider/SettingsProvider.apk
+
+Class: com/android/providers/settings/SecUpgradeController
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,2 @@
+ const-string v5, "aod_show_lockscreen_wallpaper"
+-const-string v6, "1"
++const-string v6, "0"

@@ -1,0 +1,20 @@
+# Use the generic Samsung path for a device without a secure element
+#
+# This opens Samsung's own generic path. When the chip vendor is "SKU", the code looks for
+# "ese" in ro.boot.hardware.sku. The A52 does not have it there, so the service treats itself
+# as unsupported.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: com/samsung/android/service/SemService/SemServiceManager
+Method: <clinit>()V
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string v0, "NXP"
++const-string v0, "SKU"
+
+Class: com/android/server/SemService
+Operation: replace the lines below
+@@ -1 +1 @@
+-.field private static blacklist chipVendor:Ljava/lang/String; = "NXP"
++.field private static blacklist chipVendor:Ljava/lang/String; = "SKU"

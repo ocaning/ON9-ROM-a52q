@@ -1,0 +1,12 @@
+# Restrict who can read the ON9 settings keys
+#
+# The on9_* keys, including the hiding list, can be read only by the system and by holders of
+# WRITE_SECURE_SETTINGS. Writing them already requires that permission.
+#
+# Target: system:/system/priv-app/SettingsProvider/SettingsProvider.apk
+
+Class: com/android/providers/settings/SettingsProvider
+Method: enforceSettingReadable(Ljava/lang/String;II)V
+Operation: insert the lines below at the start of the method
++invoke-static {p1}, Lio/on9/Kanca;->ayarIzni(Ljava/lang/String;)V
++nop

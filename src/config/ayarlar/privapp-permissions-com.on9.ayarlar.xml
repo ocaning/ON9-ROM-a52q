@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bildirimdeki (AndroidManifest.xml) her signature|privileged izin burada olmak ZORUNDA: eksik biri açılışı durdurur. Denetim: uygulama/ayarlar/izin_denetle.py -->
+<permissions>
+    <privapp-permissions package="com.on9.ayarlar">
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+    </privapp-permissions>
+</permissions>

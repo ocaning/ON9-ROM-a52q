@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zemin">#F2F3F6</color>
+    <color name="kart">#FFFFFF</color>
+    <color name="yazi">#0B0B0D</color>
+    <color name="yazi2">#65666B</color>
+    <color name="vurgu">#0B66D6</color>
+    <color name="cizgi">#E4E6EB</color>
+    <color name="uyari">#FFF1E0</color>
+    <color name="dalga">#1F000000</color>
+    <bool name="acik_cubuk">true</bool>
+
+    <style name="Tema" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/zemin</item>
+        <item name="android:colorAccent">@color/vurgu</item>
+        <item name="android:windowLightStatusBar">@bool/acik_cubuk</item>
+        <item name="android:windowLightNavigationBar">@bool/acik_cubuk</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+</resources>

@@ -1,0 +1,35 @@
+# Empty the quick panel log methods
+#
+# The quick panel prepared text and logged it at every touch and every time it opened or
+# closed. Only the methods that write logs are emptied, and the state and visibility of the
+# panel stay the same.
+#
+# Target: system:/system/system_ext/priv-app/SystemUI/SystemUI.apk
+
+Class: com/android/systemui/log/QuickPanelExternalLogger
+Method: log(Ljava/lang/String;Ljava/lang/String;)V
+Operation: insert the lines below at the start of the method
++return-void
+
+Class: com/android/systemui/log/QuickPanelLoggerHelper$PanelStateLogger
+Method: log(ILjava/lang/String;Ljava/lang/String;)V
+Operation: insert the lines below at the start of the method
++return-void
+
+Class: com/android/systemui/log/QuickPanelLoggerHelper$TouchLogger
+Method: log(Landroid/view/MotionEvent;Ljava/lang/String;Ljava/lang/String;)V
+Operation: insert the lines below at the start of the method
++return-void
+
+Class: com/android/systemui/log/QuickPanelLoggerHelper$TouchLogger
+Method: log(Landroid/view/MotionEvent;Ljava/lang/String;Ljava/lang/String;Z)V
+Operation: insert the lines below at the start of the method
++return-void
+
+Class: com/android/systemui/qs/QSTouchAwareFrameLayout
+Method: setVisibility(I)V
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-if-eq p1, v0, :cond_2c
++goto :cond_2c

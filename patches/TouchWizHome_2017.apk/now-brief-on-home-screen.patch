@@ -1,0 +1,13 @@
+# Keep Now Brief on the home screen
+#
+# In this version Samsung's home screen app removes the Now Brief item from the home screen as
+# "not supported". The only switch that is off in the build is turned on.
+#
+# Target: system:/system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk
+
+Class: com/honeyspace/common/Rune
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-.field private static final SUPPORT_NOW_BRIEF_ON_HOME:Z = false
++.field private static final SUPPORT_NOW_BRIEF_ON_HOME:Z = true

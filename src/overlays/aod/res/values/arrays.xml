@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AODService (tam ekran AOD yolu) bu iki diziyi okur: lux -> nit eğrisi.
+     Başa 0 lux AODService tarafından eklenir; nit dizisi lux dizisinden 1 uzun olmalı.
+     Nit değerleri bilerek panel kovalarının ortasında: platform parlaklığı (ters nit tablosu)
+     ~4 / ~21 / ~43 / ~84 düşer; çekirdek AOD tablosu 0-11=2 nit, 12-31=10, 32-54=30, 55+=60.
+     Sonuç ayrıca o anki normal ekran parlaklığıyla sınırlanır (AODService min alır). -->
+<resources>
+    <integer-array name="config_autoBrightnessLevels_doze">
+        <item>6</item>
+        <item>12</item>
+        <item>75</item>
+        <item>125</item>
+        <item>550</item>
+        <item>900</item>
+    </integer-array>
+    <array name="config_autoBrightnessDisplayValuesNits_doze">
+        <item>4.0</item>
+        <item>4.0</item>
+        <item>19.0</item>
+        <item>19.0</item>
+        <item>43.0</item>
+        <item>43.0</item>
+        <item>90.0</item>
+    </array>
+</resources>

@@ -1,0 +1,24 @@
+# Accept the A52 NFC antenna position in Settings
+#
+# Settings expects the antenna position of the S23 (1), but the A52 vendor reports 16. If they
+# are not equal, the NFC page crashes.
+#
+# Target: system:/system/priv-app/SecSettings/SecSettings.apk
+
+Class: com/samsung/android/settings/nfc/NfcSettings
+Operation: replace the lines below
+Places: 1
+@@ -1,3 +1,3 @@
+-const-string v1, "1"
++const-string v1, "16"
+ invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ move-result v1
+
+Class: com/samsung/android/settings/nfc/NfcAntennaGuideDialog
+Operation: replace the lines below
+Places: 1
+@@ -1,3 +1,3 @@
+-const-string v1, "1"
++const-string v1, "16"
+ invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ move-result v1

@@ -1,0 +1,18 @@
+# Offer PASS secure storage only when the phone has a security chip
+#
+# The keys of these storages are made in a separate security chip (StrongBox). The S23 has one
+# and the A52 does not, so creating a storage failed there (keystore error -68) and the app that
+# asked for it crashed. My class io.on9.Kanca now asks the system for the chip first. Without
+# it no storage is offered and apps use their own folder. With it the stock code runs unchanged.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/StorageManagerService
+Method: isPassSupport()Z
+Operation: insert the lines below at the start of the method
++iget-object v0, p0, Lcom/android/server/StorageManagerService;->mContext:Landroid/content/Context;
++invoke-static {v0}, Lio/on9/Kanca;->guvenlikYongasi(Landroid/content/Context;)Z
++move-result v0
++if-nez v0, :cond_on9y
++return v0
++:cond_on9y

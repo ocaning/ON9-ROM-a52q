@@ -1,0 +1,36 @@
+# Report the optical reader type in the framework
+#
+# The type of an under-screen reader coming from the old (HIDL) fingerprint service is always
+# written as ultrasonic. My class io.on9.Kanca now reads the type from Samsung's own feature
+# file, where the A52 value says optical. The settings string is the stock A52 (Android 14)
+# value, with at most 3 fingers.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: android/hardware/fingerprint/HidlFingerprintSensorConfig
+Method: mapHidlToAidlSensorConfiguration(Landroid/content/Context;)V
+Operation: replace the lines below
+@@ -1,2 +1,4 @@
+ :cond_53
++invoke-static {}, Lio/on9/Kanca;->okuyucuTuru()B
++move-result v2
+ iput-byte v2, p0, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->sensorType:B
+
+Class: com/samsung/android/bio/fingerprint/SemFingerprintManager
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string/jumbo v0, "google_touch_display_ultrasonic"
++const-string/jumbo v0, "google_touch_display_optical,settings=3"
+
+Class: com/samsung/android/bio/fingerprint/SemFingerprintManager
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string/jumbo p0, "google_touch_display_ultrasonic"
++const-string/jumbo p0, "google_touch_display_optical,settings=3"
+
+Class: com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics
+Method: getSensorType()I
+Operation: replace the lines below
+@@ -1 +1 @@
+-const/4 p0, 0x3
++const/4 p0, 0x2

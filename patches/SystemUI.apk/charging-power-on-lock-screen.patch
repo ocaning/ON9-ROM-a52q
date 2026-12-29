@@ -1,0 +1,13 @@
+# Show charging power on the lock screen
+#
+# When this is turned on in ON9 Settings, the power going into the battery (and the
+# temperature, if wanted) is added to the end of the charging text on the lock screen. It is
+# off by default, and while it is off the stock text is returned unchanged.
+#
+# Target: system:/system/system_ext/priv-app/SystemUI/SystemUI.apk
+
+Class: com/android/systemui/statusbar/KeyguardSecIndicationController
+Method: AddBatteryIcon(Ljava/lang/String;Z)Landroid/text/SpannableStringBuilder;
+Operation: insert the lines below at the start of the method
++invoke-static {p0, p1}, Lio/on9/Kanca;->sarjYazisi(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
++move-result-object p1

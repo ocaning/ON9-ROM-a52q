@@ -1,0 +1,15 @@
+# Fix the flashlight tile staying on after a flash notification
+#
+# After a notification that uses the camera flash, the flashlight tile stayed on. The "turned
+# off" event that arrived during the blinking was being dropped.
+#
+# Target: system:/system/system_ext/priv-app/SystemUI/SystemUI.apk
+
+Class: com/android/systemui/statusbar/policy/FlashlightControllerImpl$1
+Method: onTorchModeChanged(Ljava/lang/String;Z)V
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,3 @@
+ if-eqz v0, :cond_2a
++if-eqz p2, :cond_2a
+ goto :goto_96

@@ -1,0 +1,45 @@
+# Translate USB lock states to the numbers the A52 kernel reads
+#
+# Android 17 writes words such as SUNNY_WORK_MODE to the USB lock node. The A52 kernel reads
+# only numbers (0 open, 1 working, 2 restricted) and stays in state 3, the initial state, at
+# boot. The words are translated to the numbers used by the stock A52 software (Android 14).
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/usb/UsbHostRestrictor
+Method: writeScrLckBlkSysNodetoFile(Ljava/lang/String;)V
+Operation: replace the lines below
+@@ -1,2 +1,32 @@
++const-string v0, "SUNNY_WORK_MODE"
++invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++move-result v0
++if-eqz v0, :on9_a
++const-string v0, "0"
++goto :on9_yaz
++:on9_a
++const-string v0, "CLOUDY_WORK_MODE"
++invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++move-result v0
++if-eqz v0, :on9_b
++const-string v0, "1"
++goto :on9_yaz
++:on9_b
++const-string v0, "RAINY_RESTRICT_MODE"
++invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++move-result v0
++if-eqz v0, :on9_c
++const-string v0, "2"
++goto :on9_yaz
++:on9_c
++const-string v0, "STORMY_RESTRICT_MODE"
++invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++move-result v0
++if-eqz v0, :on9_d
++const-string v0, "2"
++goto :on9_yaz
++:on9_d
++move-object v0, p1
++:on9_yaz
+ const-string p0, "/sys/class/usb_notify/usb_control/usb_sl"
+-invoke-static {p0, p1}, Landroid/os/FileUtils;->stringToFile(Ljava/lang/String;Ljava/lang/String;)V
++invoke-static {p0, v0}, Landroid/os/FileUtils;->stringToFile(Ljava/lang/String;Ljava/lang/String;)V

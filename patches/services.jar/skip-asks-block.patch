@@ -1,0 +1,15 @@
+# Option to skip the Samsung ASKS install block
+#
+# If the switch is on, the Samsung ASKS install block (a package whose certificate or date is
+# rejected) is not applied. The unknown source warning and the signature check stay in place.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/pm/InstallPackageHelper
+Method: preparePackage(Lcom/android/server/pm/InstallRequest;)V
+Operation: replace the lines below
+@@ -1,2 +1,4 @@
+ invoke-interface/range {v34 .. v42}, Landroid/content/pm/IASKSManager;->verifyASKStokenForPackage(Ljava/lang/String;Ljava/lang/String;J[Landroid/content/pm/Signature;Ljava/lang/String;Ljava/lang/String;Z)I
+ move-result v0
++invoke-static {v0}, Lio/on9/Kanca;->asks(I)I
++move-result v0

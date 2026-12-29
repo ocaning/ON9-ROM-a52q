@@ -1,0 +1,15 @@
+# Remove the S23 Wi-Fi power setting for the camera
+#
+# This S23 setting lowers the Wi-Fi transmit power when the camera opens. The A52 Wi-Fi driver
+# does not know the command and returns an error each time the camera opens. The value is
+# empty in the stock A52 software (Android 14).
+#
+# Target: system:/system/framework/semwifi-service.jar
+
+Class: com/samsung/android/server/wifi/SemWifiCoexManager
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,2 @@
+-const-string p2, "CAM_FRONT -1 -1 -1 -1 12 8 CAM_BACK -1 -1 -1 -1 12 8"
++const-string p2, ""
+ invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z

@@ -1,0 +1,13 @@
+# Stop the SecureElement app from looking for a missing chip
+#
+# The A52 has no such chip, so the secure element app no longer looks for it. The SIM card
+# path stays as it is.
+#
+# Target: system:/system/app/SecureElement/SecureElement.apk
+
+Class: com/android/se/internal/UtilExtension
+Method: supportEse(Landroid/content/Context;)Z
+Operation: replace the whole method body with the lines below
++.locals 1
++const/4 v0, 0x0
++return v0

@@ -1,0 +1,15 @@
+# Show moving rain and snow in the weather app
+#
+# The weather app puts the A52 processor in the lowest class and shows rain and snow frozen.
+# The next class up is selected.
+#
+# Target: system:/system/app/SamsungWeather/SamsungWeather.apk
+
+Class: com/sec/android/daemonapp/feature/detail/usecase/GetDevicePerformanceImpl
+Method: classifyCPU()I
+Operation: replace the lines below
+Places: 1
+@@ -1,3 +1,2 @@
+ if-ge v1, p0, :cond_77
+-const/4 v0, 0x2
+ goto :goto_7f

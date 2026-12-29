@@ -1,0 +1,19 @@
+# Use the optical reader in the fingerprint enrolment window
+#
+# This app shows the fingerprint enrolment and reading window (the bright circle). Only these
+# two values differ from the stock A36 software (Android 17).
+#
+# Target: system:/system/priv-app/BiometricSetting/BiometricSetting.apk
+
+Class: com/samsung/android/biometrics/app/setting/Utils$Config
+Method: <clinit>()V
+Operation: replace the lines below
+@@ -1 +1 @@
+-sput-boolean v2, Lcom/samsung/android/biometrics/app/setting/Utils$Config;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
++sput-boolean v3, Lcom/samsung/android/biometrics/app/setting/Utils$Config;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
+
+Class: com/samsung/android/biometrics/app/setting/DisplayStateManager
+Operation: replace the lines below
+@@ -1 +1 @@
+-const-string p1, "google_touch_display_ultrasonic"
++const-string p1, "google_touch_display_optical"

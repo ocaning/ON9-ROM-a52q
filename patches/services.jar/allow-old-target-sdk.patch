@@ -1,0 +1,14 @@
+# Option to install apps made for old Android versions
+#
+# If the switch is on, apps that target an old Android version can be installed too.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/pm/InstallPackageHelper
+Method: preparePackage(Lcom/android/server/pm/InstallRequest;)V
+Operation: replace the lines below
+@@ -1,2 +1,4 @@
+ sget v15, Lcom/android/server/pm/PackageManagerService;->MIN_INSTALLABLE_TARGET_SDK:I
++invoke-static {v15}, Lio/on9/Kanca;->enDusukSdk(I)I
++move-result v15
+ if-lt v0, v15, :cond_13e

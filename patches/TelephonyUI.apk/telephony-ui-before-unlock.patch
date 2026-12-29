@@ -1,0 +1,43 @@
+# Make TelephonyUI wait for the first unlock
+#
+# At boot, before the first unlock, the TelephonyUI app tried to open its own work storage and
+# logged errors one after another. It now waits until the phone is unlocked and then does the
+# same work.
+#
+# Target: system:/system/priv-app/TelephonyUI/TelephonyUI.apk
+
+Class: androidx/work/impl/UnfinishedWorkListenerKt$maybeLaunchUnfinishedWorkListener$1
+Method: invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,9 @@
++invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
++move-result-object v1
++if-eqz v1, :cond_on9a
++invoke-static {v1}, Landroidx/core/os/UserManagerCompat;->isUserUnlocked(Landroid/content/Context;)Z
++move-result v1
++if-eqz v1, :cond_on9b
++:cond_on9a
+ invoke-static {}, Landroidx/work/Logger;->get()Landroidx/work/Logger;
+ move-result-object v1
+
+Class: androidx/work/impl/UnfinishedWorkListenerKt$maybeLaunchUnfinishedWorkListener$1
+Method: invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+Operation: replace the lines below
+Places: 1
+@@ -1 +1,2 @@
++:cond_on9b
+ const/16 p1, 0x7530
+
+Class: androidx/work/impl/utils/ForceStopRunnable
+Method: run()V
+Operation: insert the lines below at the start of the method
++:goto_on9a
++iget-object v0, p0, Landroidx/work/impl/utils/ForceStopRunnable;->mContext:Landroid/content/Context;
++invoke-static {v0}, Landroidx/core/os/UserManagerCompat;->isUserUnlocked(Landroid/content/Context;)Z
++move-result v0
++if-nez v0, :cond_on9a
++const-wide/16 v0, 0x7d0
++invoke-static {v0, v1}, Landroid/os/SystemClock;->sleep(J)V
++goto :goto_on9a
++:cond_on9a

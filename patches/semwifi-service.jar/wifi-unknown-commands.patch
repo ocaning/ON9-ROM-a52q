@@ -1,0 +1,20 @@
+# Skip two Wi-Fi commands the driver does not know
+#
+# The A52 Wi-Fi driver does not recognise two private commands, BEACON_RECV and
+# MAX_DTIM_IN_SUSPEND. They are reported as unsupported without being sent.
+#
+# Target: system:/system/framework/semwifi-service.jar
+
+Class: com/samsung/android/server/wifi/halclient/SemSupplicantStaIfaceHalHidlImpl
+Method: enableBeaconInterval(Ljava/lang/String;Z)Z
+Operation: replace the whole method body with the lines below
++.locals 1
++const/4 v0, 0x0
++return v0
+
+Class: com/samsung/android/server/wifi/halclient/SemSupplicantStaIfaceHalHidlImpl
+Method: setMaxDtimInSuspendMode(Ljava/lang/String;Z)Z
+Operation: replace the whole method body with the lines below
++.locals 1
++const/4 v0, 0x0
++return v0

@@ -1,0 +1,13 @@
+# Handle the storage unlock token for a device launched with Android 11
+#
+# On a device that launched with Android 11, vold receives a non-empty token while credential
+# encrypted storage is being unlocked. A phone with a PIN then gets stuck during boot.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/locksettings/LockSettingsService
+Operation: replace the lines below
+@@ -1,2 +1,2 @@
+-const/16 v4, 0x1e
++const/16 v4, 0x1d
+ if-gt v3, v4, :cond_b1

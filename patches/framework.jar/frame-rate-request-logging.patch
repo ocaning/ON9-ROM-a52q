@@ -1,0 +1,30 @@
+# Remove logging on every frame rate request
+#
+# The stock code collects and logs the call stack on every animation frame, which makes the
+# quick panel and scrolling stutter. The frame rate is still assigned as before.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: android/view/View
+Method: setRequestedFrameRate(F)V
+Operation: replace the lines below
+Places: 1
+@@ -1,18 +1 @@
+-new-instance v0, Ljava/lang/StringBuilder;
+-const-string/jumbo v1, "setRequestedFrameRate frameRate="
+-invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-const-string v1, ", this="
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-const-string v1, ", caller="
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-const/4 v1, 0x5
+-invoke-static {v1}, Landroid/os/Debug;->getCallers(I)Ljava/lang/String;
+-move-result-object v1
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-move-result-object v0
+-const-string v1, "View"
+-invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ iput p1, p0, Landroid/view/View;->mPreferredFrameRate:F

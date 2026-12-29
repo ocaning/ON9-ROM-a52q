@@ -1,0 +1,42 @@
+# Set the Wi-Fi capabilities of the A52
+#
+# These values come from comparing the stock S23 (Android 17) and stock A52 (Android 14)
+# software. MBO, 6 GHz, the 6 GHz hotspot and the switch from Wi-Fi to cellular are off on the
+# A52, and the antenna count is 1.
+#
+# Target: system:/system/framework/semwifi-service.jar
+
+Class: com/samsung/android/server/wifi/SemFrameworkFacade
+Method: isMBOSupported()Z
+Operation: replace the whole method body with the lines below
++.locals 1
++const/4 v0, 0x0
++return v0
+
+Class: com/samsung/android/server/wifi/SemFrameworkFacade
+Method: isSupportMobileAp6G()Z
+Operation: replace the whole method body with the lines below
++.locals 1
++const/4 v0, 0x0
++return v0
+
+Class: com/samsung/android/server/wifi/SemFrameworkFacade
+Method: isSupported6Ghz()Z
+Operation: replace the whole method body with the lines below
++.locals 1
++const/4 v0, 0x0
++return v0
+
+Class: com/samsung/android/server/wifi/SemFrameworkFacade
+Method: isWifiToCellularSupported()Z
+Operation: replace the whole method body with the lines below
++.locals 1
++const/4 v0, 0x0
++return v0
+
+Class: com/samsung/android/server/wifi/SemWifiServiceImpl
+Method: getNumOfWifiAnt()I
+Operation: replace the whole method body with the lines below
++.locals 1
++const/4 v0, 0x1
++return v0

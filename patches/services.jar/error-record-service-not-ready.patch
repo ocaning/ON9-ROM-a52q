@@ -1,0 +1,20 @@
+# Do not write error records before the record service is ready
+#
+# Every error written before the error record service started caused another error. Hundreds
+# of chained records appeared in the first minute of boot.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/am/ActivityManagerService
+Operation: replace the lines below
+Places: 1
+@@ -1,3 +1,9 @@
+ move-object/from16 v6, p14
++const-string v8, "dropbox"
++invoke-static {v8}, Landroid/os/ServiceManager;->checkService(Ljava/lang/String;)Landroid/os/IBinder;
++move-result-object v8
++if-nez v8, :on9_hazir
++return-void
++:on9_hazir
+ :try_start_14
+ iget-object v8, v1, Lcom/android/server/am/ActivityManagerService;->mContext:Landroid/content/Context;

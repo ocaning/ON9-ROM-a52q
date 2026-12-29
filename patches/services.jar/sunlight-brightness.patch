@@ -1,0 +1,37 @@
+# Reach brightness above 255 through the Samsung light extension
+#
+# Brightness above 255 (in sunlight) needs the Samsung extension of the A52 light service.
+# Android 17 uses that extension only on foldable devices, so the single screen A52 took the
+# plain path and a value above 255 dimmed the screen. The A52 extension also reads the
+# brightness as a third value, where the stock Android 17 call always sends -1. LightImpl now
+# passes the brightness to my class io.on9.isik.Gunes, which makes the call to the extension
+# itself for every value above 255. If there is no extension, a brightness value above 255 is
+# raised to full brightness and the plain path goes on. The path for 0 to 255 stays the same
+# as stock.
+#
+# Target: system:/system/framework/services.jar
+
+Class: io/on9/isik/Gunes
+Operation: add my own class
+The source is in src/light.
+
+Class: com/android/server/lights/LightsService$LightImpl
+Method: setLightUnchecked(IIII)V
+Operation: replace the lines below
+@@ -1,9 +1,12 @@
+ iput p1, v2, Landroid/hardware/light/HwLightState;->color:I
+-int-to-byte p1, p2
+-iput-byte p1, v2, Landroid/hardware/light/HwLightState;->flashMode:B
++int-to-byte p2, p2
++iput-byte p2, v2, Landroid/hardware/light/HwLightState;->flashMode:B
+ iput p3, v2, Landroid/hardware/light/HwLightState;->flashOnMs:I
+ iput p4, v2, Landroid/hardware/light/HwLightState;->flashOffMs:I
+-const/4 p1, 0x0
+-iput-byte p1, v2, Landroid/hardware/light/HwLightState;->brightnessMode:B
++const/4 p2, 0x0
++iput-byte p2, v2, Landroid/hardware/light/HwLightState;->brightnessMode:B
++invoke-static {p0, v2, p1}, Lio/on9/isik/Gunes;->gonder(Landroid/hardware/light/HwLight;Landroid/hardware/light/HwLightState;I)Z
++move-result p1
++if-nez p1, :goto_74
+ iget-object p1, v1, Lcom/android/server/lights/LightsService;->mVintfLights:Lcom/android/server/lights/LightsService$VintfHalCache;
+ if-eqz p1, :cond_65

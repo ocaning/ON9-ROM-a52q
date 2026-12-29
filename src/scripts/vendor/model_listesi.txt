@@ -1,0 +1,9 @@
+# Stok S23 9.0 (S911BXXSAGZK4) vendor'undan alinan modeller: 9.0 uygulamalari ariyor, stok A52 vendor'unda yok, hepsi yongadan bagimsiz tflite.
+# .dlc olanlar (singletake Pet/Blur/blink/saliency, dvs, frc, enhancedocumentscan) sm8550 SNPE surumuyle uretilmis; A52'de calistigi kanitlanmadan girmez.
+etc/petdetector
+etc/midas/moire_detection
+etc/midas/deflare
+etc/saiv/image_understanding/db/doc_rectifier
+etc/singletake/ClarityScorer
+etc/singletake/SmartCrop
+etc/singletake/dynamic_viewing

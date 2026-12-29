@@ -1,0 +1,40 @@
+# Do not log missing services before the first unlock
+#
+# After boot and before the first unlock, the system looks for Samsung's autofill and similar
+# services. Storage is still closed, so it cannot find them and logs an error. The line is not
+# written until the phone is unlocked. After that a real error is still logged.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/autofill/AutofillManagerServiceImpl
+Method: getRemoteAugmentedAutofillServiceLocked()Lcom/android/server/autofill/RemoteAugmentedAutofillService;
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,11 @@
+ if-nez v4, :cond_60
++const-class v10, Lcom/android/server/pm/UserManagerInternal;
++invoke-static {v10}, Lcom/android/server/LocalServices;->getService(Ljava/lang/Class;)Ljava/lang/Object;
++move-result-object v10
++check-cast v10, Lcom/android/server/pm/UserManagerInternal;
++move-object/from16 v11, p0
++iget v11, v11, Lcom/android/server/infra/AbstractPerUserSystemService;->mUserId:I
++invoke-virtual {v10, v11}, Lcom/android/server/pm/UserManagerInternal;->isUserUnlocked(I)Z
++move-result v10
++if-eqz v10, :goto_5c
+ new-instance v4, Ljava/lang/StringBuilder;
+
+Class: com/android/server/infra/AbstractPerUserSystemService
+Method: getServiceComponent(Ljava/lang/String;)Landroid/content/ComponentName;
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,10 @@
+ if-nez v8, :cond_5e
++const-class v9, Lcom/android/server/pm/UserManagerInternal;
++invoke-static {v9}, Lcom/android/server/LocalServices;->getService(Ljava/lang/Class;)Ljava/lang/Object;
++move-result-object v9
++check-cast v9, Lcom/android/server/pm/UserManagerInternal;
++iget v10, p0, Lcom/android/server/infra/AbstractPerUserSystemService;->mUserId:I
++invoke-virtual {v9, v10}, Lcom/android/server/pm/UserManagerInternal;->isUserUnlocked(I)Z
++move-result v9
++if-eqz v9, :cond_5e
+ iget-object v9, p0, Lcom/android/server/infra/AbstractPerUserSystemService;->mTag:Ljava/lang/String;

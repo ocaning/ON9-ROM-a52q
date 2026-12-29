@@ -1,0 +1,29 @@
+# Keep the screen rate fixed while a fingerprint is read
+#
+# The optical reader reads with the light of the screen, so the screen rate must not change
+# during a reading. Samsung's fingerprint app asks for at least 120 Hz while reading (when
+# HFR_MODE is 2). The stock code never handled this request on a type 1 panel, and now it is
+# handled. The panel has no 120 Hz and a request without a match is dropped, so the request is
+# lowered to 90.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/display/mode/RefreshRateController$RefreshRateMinLimitToken
+Method: accept()V
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,2 @@
+-sget-boolean p0, Lcom/samsung/android/rune/CoreRune;->FW_VRR_SEAMLESS:Z
++sget-boolean p0, Lcom/samsung/android/rune/CoreRune;->FW_VRR_REFRESH_RATE_TOKEN:Z
+ if-eqz p0, :cond_75
+
+Class: com/android/server/display/mode/RefreshRateController$RefreshRateMinLimitToken
+Method: accept()V
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,5 @@
+ :cond_5e
++const/16 v0, 0x5a
++invoke-static {p0, v0}, Ljava/lang/Math;->min(II)I
++move-result p0
+ int-to-float p0, p0

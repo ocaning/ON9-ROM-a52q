@@ -1,0 +1,22 @@
+# Answer satellite support queries directly
+#
+# The A52 modem does not support satellite connections, but Android 17 asks for the carrier's
+# satellite support again at every signal change (up to 200 log lines and carrier setting
+# reads a minute). On the A52 the answers are always "no" and 0, so they are returned
+# directly.
+#
+# Target: system:/system/framework/telephony-common.jar
+
+Class: com/android/internal/telephony/satellite/SatelliteController
+Method: isSatelliteSupportedViaCarrier(I)Z
+Operation: replace the whole method body with the lines below
++.locals 0
++const/4 p0, 0x0
++return p0
+
+Class: com/android/internal/telephony/satellite/SatelliteController
+Method: getCarrierRoamingNtnConnectType(I)I
+Operation: replace the whole method body with the lines below
++.locals 0
++const/4 p0, 0x0
++return p0

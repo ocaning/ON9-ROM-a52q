@@ -1,0 +1,21 @@
+# Do not start the battery health collector without its file
+#
+# The battery health collector measures and records the battery every second while charging.
+# It is meant for models that have /efs/FactoryApp/bsoh, and its result cannot be used on the
+# A52. The service is not started if the file is missing.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/SystemServer
+Method: startOtherServices(Lcom/android/server/utils/TimingsTraceAndSlog;)V
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,8 @@
++new-instance v0, Ljava/io/File;
++const-string v4, "/efs/FactoryApp/bsoh"
++invoke-direct {v0, v4}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++invoke-virtual {v0}, Ljava/io/File;->exists()Z
++move-result v0
++if-eqz v0, :goto_7a6
+ iget-object v0, v1, Lcom/android/server/SystemServer;->mSystemServiceManager:Lcom/android/server/SystemServiceManager;
+ const-class v4, Lcom/android/server/bsoh/BSOHChargingDataCollectorService;

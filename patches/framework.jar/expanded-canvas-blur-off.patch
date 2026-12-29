@@ -1,0 +1,26 @@
+# Turn off expanded canvas blur
+#
+# The expanded canvas blur of Android 17 drops frames on this graphics processor. App requests
+# to turn it on are ignored.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: android/view/View
+Method: semEnableExpandedCanvasBlur(Z)V
+Operation: replace the whole method body with the lines below
++.locals 0
++return-void
+
+Class: android/view/View
+Method: <init>()V
+Operation: replace the lines below
+Places: 1
+@@ -1 +0,0 @@
+-iput-boolean v1, p0, Landroid/view/View;->mExpandedCanvasBlurEnabled:Z
+
+Class: android/view/View
+Method: <init>(Landroid/content/Context;)V
+Operation: replace the lines below
+Places: 1
+@@ -1 +0,0 @@
+-iput-boolean v2, p0, Landroid/view/View;->mExpandedCanvasBlurEnabled:Z

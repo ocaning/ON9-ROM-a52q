@@ -1,0 +1,23 @@
+# Drop the warning for moved settings
+#
+# The same warning was logged each time a system setting that had moved was read (65 lines in
+# 43 minutes on version 1.1). The value is read from the same place and only the warning is
+# gone.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: android/provider/Settings$System
+Method: getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
+Operation: replace the lines below
+Places: 2
+@@ -1 +1 @@
+-invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++nop
+
+Class: android/provider/Settings$System
+Method: getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+Operation: replace the lines below
+Places: 2
+@@ -1 +1 @@
+-invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++nop

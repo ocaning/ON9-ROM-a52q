@@ -1,0 +1,15 @@
+# Fix a null object error for broadcasts on a thread without a Looper
+#
+# When a broadcast is received on a thread that has no Looper, Samsung's measurement code
+# throws a null object error. This happens in Google Play services.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: android/app/LoadedApk$ReceiverDispatcher$Args
+Method: lambda$getRunnable$0()V
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,3 @@
++if-eqz v0, :cond_17e
+ invoke-virtual {v0}, Landroid/os/Looper;->isPerfLogEnable()Z
+ move-result v0

@@ -1,0 +1,14 @@
+# Set the refresh rate table to 60 and 90 Hz
+#
+# The A52 panel switches between 60 and 90 Hz. The S23 table covers 24 to 120 Hz.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: com/samsung/android/hardware/display/RefreshRateConfig
+Method: getMainInstance()Lcom/samsung/android/hardware/display/RefreshRateConfig;
+Operation: replace the lines below
+@@ -1,2 +1,2 @@
+-const-string v1, "2"
+-const-string v2, "24,10,30,48,60,96,120"
++const-string v1, "1"
++const-string v2, "60,90"

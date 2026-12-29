@@ -1,0 +1,31 @@
+# Fix the wallpaper staying on Always On Display after it is turned off
+#
+# Once the wallpaper has been shown on Always On Display, SystemUI makes the black backdrop
+# (mScrimBehind) transparent with setAlpha(0) and never restores it. Models with the
+# LightReveal layer get the black from that layer. The S23 base has
+# physical_power_button_center_screen_location_y=0 and so no such layer, and the wallpaper
+# stayed visible after the setting was turned off. The opacity of the backdrop now goes back
+# to 1 while the setting is off (isAODFullScreenMode=false). Nothing changes while it is on.
+#
+# Target: system:/system/system_ext/priv-app/SystemUI/SystemUI.apk
+
+Class: com/android/systemui/statusbar/phone/SecUnlockedScreenOffAnimationHelper$aodStateCallback$1
+Method: onChanged(Landroid/net/Uri;)V
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,15 @@
+ iget-object p0, p0, Lcom/android/systemui/statusbar/phone/SecUnlockedScreenOffAnimationHelper$aodStateCallback$1;->this$0:Lcom/android/systemui/statusbar/phone/SecUnlockedScreenOffAnimationHelper;
++iget-object v2, p0, Lcom/android/systemui/statusbar/phone/SecUnlockedScreenOffAnimationHelper;->aodAmbientWallpaperHelper:Lcom/android/systemui/aod/AODAmbientWallpaperHelper;
++invoke-virtual {v2}, Lcom/android/systemui/aod/AODAmbientWallpaperHelper;->isAODFullScreenMode()Z
++move-result v2
++if-nez v2, :on9_perde
++iget-object v2, p0, Lcom/android/systemui/statusbar/phone/SecUnlockedScreenOffAnimationHelper;->centralSurfaces:Lcom/android/systemui/statusbar/phone/CentralSurfacesImpl;
++if-eqz v2, :on9_perde
++iget-object v2, v2, Lcom/android/systemui/statusbar/phone/CentralSurfacesImpl;->mScrimController:Lcom/android/systemui/statusbar/phone/ScrimController;
++if-eqz v2, :on9_perde
++iget-object v2, v2, Lcom/android/systemui/statusbar/phone/ScrimController;->mScrimBehind:Lcom/android/systemui/scrim/ScrimView;
++if-eqz v2, :on9_perde
++const/high16 v3, 0x3f800000    # 1.0f
++invoke-virtual {v2, v3}, Landroid/view/View;->setAlpha(F)V
++:on9_perde
+ if-eqz v0, :cond_8a

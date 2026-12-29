@@ -1,0 +1,17 @@
+# Empty the recomposition logger of the quick panel
+#
+# This logger ran for more than 30 tiles each time the panel was drawn. It is now empty.
+#
+# Target: system:/system/system_ext/priv-app/SystemUI/SystemUI.apk
+
+Class: com/android/systemui/samsung/common/RecompositionLoggerKt
+Method: QuickPanelRecompositionLogger(Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+Operation: replace the whole method body with the lines below
++.locals 0
++return-void
+
+Class: com/android/systemui/samsung/common/RecompositionLoggerKt
+Method: RecompositionLogger(Ljava/lang/String;[Lkotlin/Pair;Landroidx/compose/runtime/Composer;I)V
+Operation: replace the whole method body with the lines below
++.locals 0
++return-void

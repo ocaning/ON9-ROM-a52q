@@ -1,0 +1,15 @@
+# Shorten the Bluetooth power measurement error
+#
+# The Bluetooth chip of the A52 does not provide power measurements, and a full stack dump was
+# logged each time battery statistics were collected. A one line warning remains, and the way
+# Bluetooth works is not touched.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/power/stats/BluetoothPowerStatsCollector
+Method: collectStats(JJ)Lcom/android/internal/os/PowerStats;
+Operation: replace the lines below
+Places: 1
+@@ -1 +1 @@
+-invoke-static {v5, v6, v0}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++invoke-static {v5, v6}, Landroid/util/Slog;->w(Ljava/lang/String;Ljava/lang/String;)I
