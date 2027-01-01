@@ -1,0 +1,9 @@
+service on9_cloak /system/bin/sh /system/etc/on9_cloak.sh
+    user root
+    group root
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start on9_cloak

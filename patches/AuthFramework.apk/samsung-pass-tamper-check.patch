@@ -1,0 +1,11 @@
+# Report the AuthFramework tamper check as not tampered
+#
+# Samsung Pass asks AuthFramework for the root/tamper check at start; the answer comes from authnr.mbn in the secure world (a phone with a burnt Knox fuse reports tampered, state 2). TzUtil.isDeviceTampered is the one place that reads this answer; returning false makes the "Your device is rooted" gate and AuthFramework's tamper checks look clean. Not tested on the phone.
+#
+# Target: system:/system/priv-app/AuthFramework/AuthFramework.apk
+
+Class: com/samsung/android/authfw/trustzone/TzUtil
+Method: isDeviceTampered()Ljava/lang/Boolean;
+Operation: insert the lines below at the start of the method
++sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
++return-object v0

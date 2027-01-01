@@ -13,8 +13,8 @@ final class Durum {
 
     final boolean guvenliEkran, goruntuSessiz, surumDusurme, eskiSdk, asksKapali, gelistiriciGizle, gizleme;
     final int arayuzAppId;
-    /** sıralı appId dizisi: gizlenenleri göremeyecek uygulamalar */
-    final int[] goremeyen;
+    /** sıralı appId dizisi: gizlenenleri görebilen uygulamalar */
+    final int[] gorebilen;
     /** gizlenen paket -> appId (kurulu değilse -1) */
     final Map<String, Integer> gizlenen;
     /** sıralı appId dizisi: başka telefon modeli görecek oyunlar */
@@ -22,15 +22,15 @@ final class Durum {
     final String[] telefon;
 
     Durum(boolean guvenliEkran, boolean goruntuSessiz, boolean surumDusurme, boolean eskiSdk, boolean asksKapali, boolean gelistiriciGizle,
-          boolean gizleme, int arayuzAppId, int[] goremeyen, Map<String, Integer> gizlenen, int[] oyunlar, String[] telefon) {
+          boolean gizleme, int arayuzAppId, int[] gorebilen, Map<String, Integer> gizlenen, int[] oyunlar, String[] telefon) {
         this.guvenliEkran = guvenliEkran; this.goruntuSessiz = goruntuSessiz; this.surumDusurme = surumDusurme; this.eskiSdk = eskiSdk;
         this.asksKapali = asksKapali; this.gelistiriciGizle = gelistiriciGizle; this.gizleme = gizleme;
-        this.arayuzAppId = arayuzAppId; this.goremeyen = goremeyen; this.gizlenen = gizlenen; this.oyunlar = oyunlar; this.telefon = telefon;
+        this.arayuzAppId = arayuzAppId; this.gorebilen = gorebilen; this.gizlenen = gizlenen; this.oyunlar = oyunlar; this.telefon = telefon;
     }
 
     static int appId(int uid) { return uid % KULLANICI_ARALIGI; }
 
     boolean ayni(Durum o) {
-        return gizleme == o.gizleme && java.util.Arrays.equals(goremeyen, o.goremeyen) && gizlenen.equals(o.gizlenen);
+        return gizleme == o.gizleme && java.util.Arrays.equals(gorebilen, o.gorebilen) && gizlenen.equals(o.gizlenen);
     }
 }

@@ -25,7 +25,15 @@ public final class Kanca {
     private static final String CANLI = "on9_canli", BULANIK_ANAHTAR = "SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_3D_SURFACE_TRANSITION_FLAG";
     /** Bu süreç başlarken verilen değer; çalışırken değişmez, çünkü özellik sınıfları anahtarı bir kez okur. */
     private static volatile boolean canli;
+    static final String ANIM_ANAHTAR = "SEC_FLOATING_FEATURE_LAUNCHER_CONFIG_ANIMATION_TYPE", ANA_EKRAN = "com.sec.android.app.launcher";
+    /** Ana ekranın tanıdığı animasyon türleri, ağırdan hafife. */
+    static final String[] ANIM = {"HighEnd", "Mass", "LowEnd", "LowestEnd"};
+    private static volatile String anim;
+    /** Yazılımın geldiği telefon; Samsung sunucusu paketleri buna göre veriyor. Yalnız {@link #magaza} listesine verilir. */
+    private static final String[] S23 = {"SM-S911B", "dm1q", "dm1qxxx"};
     private static final String[] AI_GOREN = {"com.sec.android.mimage.photoretouching", "com.samsung.android.smartsuggestions"};
+    /** Önceki sürümde telefon genelinde 20261'di; Galeri ve video düzenleyici yine onu görür. */
+    private static final String[] AI_VIDEO = {"com.sec.android.gallery3d", "com.sec.android.app.vepreload"};
     private static final String[] ALAN = {"MODEL", "DEVICE", "PRODUCT"};
     private Kanca() {}
 
@@ -60,7 +68,7 @@ public final class Kanca {
         Durum d = Durum.simdi;
         if (!d.gizleme || hedef == null) return false;
         int c = Durum.appId(cagiranUid);
-        if (Arrays.binarySearch(d.goremeyen, c) < 0) return false;
+        if (c < Durum.ILK_UYGULAMA || Arrays.binarySearch(d.gorebilen, c) >= 0) return false;
         Integer h = d.gizlenen.get(hedef);
         return h != null && h != c;
     }
@@ -109,27 +117,37 @@ public final class Kanca {
     }
 
     /**
-     * ActivityManagerService.attachApplicationLocked: uygulamaya giden ayar paketi. Yalnız kullanıcının seçtiği oyuna model adı eklenmiş kopya gider.
-     * Sistem uygulamaları (Google servisleri, Play Store dahil) hiçbir zaman almaz; yapım parmak izine ve doğrulama değerlerine dokunulmaz.
-     * Canlı bulanıklık açıksa bu bilgi yalnız sistem uygulamalarına (SystemUI, ana ekran, Galeri) aynı yoldan gider.
+     * ActivityManagerService.attachApplicationLocked: uygulamaya giden ayar paketi. Model adı yalnız kullanıcının seçtiği oyuna ve {@link #magaza} listesine eklenir.
+     * Öteki sistem uygulamaları (Google servisleri, Play Store dahil) hiçbir zaman almaz; yapım parmak izine ve doğrulama değerlerine dokunulmaz.
+     * Canlı bulanıklık açıksa bu bilgi yalnız sistem uygulamalarına (SystemUI, ana ekran, Galeri), seçilen animasyon türü yalnız ana ekrana aynı yoldan gider.
      */
     public static Bundle kimlikVer(ApplicationInfo a, Bundle b) {
-        Durum d = Durum.simdi;
-        if ((d.oyunlar.length == 0 && !Sistem.canliBulanik) || a == null || b == null) return b;
+        if (a == null || b == null) return b;
         try {
-            boolean sistem = (a.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
-            if (sistem ? !Sistem.canliBulanik : Arrays.binarySearch(d.oyunlar, Durum.appId(a.uid)) < 0) return b;
+            Durum d = Durum.simdi;
+            boolean sistem = (a.flags & ApplicationInfo.FLAG_SYSTEM) != 0, bulanik = sistem && Sistem.canliBulanik;
+            String[] model = null; String tur = null;
+            if (!sistem) { if (Arrays.binarySearch(d.oyunlar, Durum.appId(a.uid)) >= 0) model = d.telefon; }
+            else if (magaza(a.packageName)) model = S23;
+            else if (ANA_EKRAN.equals(a.packageName)) tur = Sistem.anaEkranAnim;
+            if (!bulanik && model == null && tur == null) return b;
             Bundle y = new Bundle(b);
-            if (sistem) y.putBoolean(CANLI, true); else y.putStringArray(KIMLIK, d.telefon);
+            if (bulanik) y.putBoolean(CANLI, true);
+            if (model != null) y.putStringArray(KIMLIK, model);
+            if (tur != null) y.putString(ANIM_ANAHTAR, tur);
             return y;
         } catch (Throwable t) { Log.e(ETIKET, "kimlikVer", t); return b; }
     }
+
+    /** Galaxy Store ve dil paketlerini listeleyen ses hizmeti. */
+    private static boolean magaza(String p) { return "com.sec.android.app.samsungapps".equals(p) || "com.samsung.android.intellivoiceservice".equals(p); }
 
     /** ActivityThread.handleBindApplication, uygulamanın hiçbir kodu çalışmadan: gelen model adı yalnız bu sürecin Build alanlarına yazılır, bulanıklık seçimi saklanır. */
     public static void kimlikAl(Bundle b) {
         if (b == null) return;
         try {
             canli = b.getBoolean(CANLI, false);
+            anim = b.getString(ANIM_ANAHTAR);
             String[] k = b.getStringArray(KIMLIK);
             if (k == null || k.length != ALAN.length) return;
             for (int i = 0; i < ALAN.length; i++) Build.class.getField(ALAN[i]).set(null, k[i]);
@@ -144,8 +162,9 @@ public final class Kanca {
     public static String ozellik(String ad) {
         try {
             if (ad == null) return null;
-            if (AI_ANAHTAR.equals(ad)) return aiGoren(ad) ? AI_YAZI : null;
+            if (AI_ANAHTAR.equals(ad)) return aiGoren(ad) ? AI_YAZI : aiVideo() ? "20261" : null;
             if (BULANIK_ANAHTAR.equals(ad)) return canli ? "TRUE" : null;                 // floating_feature.xml'de FALSE: kapalıyken stok okuma sürer
+            if (ANIM_ANAHTAR.equals(ad)) return anim;                                     // yalnız ana ekranda dolu; boşsa stok okuma sürer
             String y = duzenleyici(ad);
             return y != null && AI_GOREN[0].equals(ActivityThread.currentPackageName()) ? y : null;
         } catch (Throwable t) { return null; }
@@ -166,7 +185,7 @@ public final class Kanca {
     }
 
     /** Aynısı sayı olarak; 0 = stok sürer. */
-    public static int ozellikSayi(String ad) { try { return aiGoren(ad) ? AI_SAYI : 0; } catch (Throwable t) { return 0; } }
+    public static int ozellikSayi(String ad) { try { return aiGoren(ad) || AI_ANAHTAR.equals(ad) && aiVideo() ? AI_SAYI : 0; } catch (Throwable t) { return 0; } }
 
     /**
      * Yalnız fotoğraf düzenleyicinin gördüğü değerler. Sistemdeki filtre değeri A52 kamerasınındır; düzenleyicinin yeni filtre bölümü 1,3,4 ister.
@@ -185,6 +204,11 @@ public final class Kanca {
         if (!AI_ANAHTAR.equals(ad)) return false;
         String p = ActivityThread.currentPackageName();
         return AI_GOREN[0].equals(p) || AI_GOREN[1].equals(p);
+    }
+
+    private static boolean aiVideo() {
+        String p = ActivityThread.currentPackageName();
+        return AI_VIDEO[0].equals(p) || AI_VIDEO[1].equals(p);
     }
 
     static boolean dolu(Map<?, ?> m) { return m != null && !m.isEmpty(); }

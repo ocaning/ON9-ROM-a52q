@@ -1,6 +1,6 @@
 # ON9 changes for the Galaxy A52 4G
 
-ON9 is an unofficial Android 17 ROM for the Samsung Galaxy A52 4G (SM-A525F). It is built from Samsung's stock Galaxy S23 software and the stock A52 vendor image. This repository shows what ON9 1.5 changes in them.
+ON9 is an unofficial Android 17 ROM for the Samsung Galaxy A52 4G (SM-A525F). It is built from Samsung's stock Galaxy S23 software and the stock A52 vendor image. This repository shows what ON9 1.8 changes in them.
 
 The ROM itself is not here, and neither are Samsung's firmware, apps and libraries or any signing key. You can build it on your own computer from the stock firmware by following the steps below.
 
@@ -8,8 +8,8 @@ The ROM itself is not here, and neither are Samsung's firmware, apps and librari
 
 | Folder | What it shows |
 |---|---|
-| [`patches`](patches/README.md) | 80 patches to Samsung's Java code, one file per change, with the reason for each |
-| [`system`](system/README.md) | 68 changes to system files, settings and libraries, and the changes to the A52 vendor files |
+| [`patches`](patches/README.md) | 90 patches to Samsung's Java code, one file per change, with the reason for each |
+| [`system`](system/README.md) | 71 changes to system files, settings and libraries, and the changes to the A52 vendor files |
 | [`src`](src/README.md) | Source code I wrote: ON9 Settings, the classes the patches call, the package installer, resource overlays, init files and patch scripts |
 
 ## Build it yourself
@@ -30,7 +30,7 @@ You do this at your own risk. There is no warranty.
 
 I recommend [ON9 OrangeFox R12.0](https://github.com/ocaning/ON9-OrangeFox-a52q/releases) for installing ON9. It installs ON9 updates by itself when the phone asks for one, and you can copy files to the phone right after Format Data. The source is in [ON9-OrangeFox-a52q](https://github.com/ocaning/ON9-OrangeFox-a52q).
 
-ON9 1.5 comes with ON9 Kernel 1.6: Linux 4.14.190 from Samsung's A52 source, with the changes Android 17 needs and KernelSU-Next for root. The source is in [ON9-Kernel-a52q](https://github.com/ocaning/ON9-Kernel-a52q) under GPL-2.0.
+ON9 1.8 comes with ON9 Kernel 1.6: Linux 4.14.190 from Samsung's A52 source, with the changes Android 17 needs and KernelSU-Next for root. The source is in [ON9-Kernel-a52q](https://github.com/ocaning/ON9-Kernel-a52q) under GPL-2.0.
 
 ## How to read a patch
 

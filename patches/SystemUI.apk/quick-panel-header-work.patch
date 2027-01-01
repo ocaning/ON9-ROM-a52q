@@ -1,0 +1,66 @@
+# Cut repeated header work while the quick panel opens
+#
+# While the quick panel opens, the header is not built from scratch at every step. The clock and date typeface is not set twice per frame, and nothing is written to the log on every frame.
+#
+# Target: system:/system/system_ext/priv-app/SystemUI/SystemUI.apk
+
+Class: com/android/systemui/samsung/quicksetting/ui/panel/SecQuickSettingHeaderKt
+Operation: replace the lines below
+Places: 1
+@@ -1,8 +1,1 @@
+-invoke-interface {v7}, Landroidx/compose/runtime/State;->getValue()Ljava/lang/Object;
+-move-result-object v3
+-check-cast v3, Ljava/lang/Number;
+-invoke-virtual {v3}, Ljava/lang/Number;->floatValue()F
+-move-result v3
+-invoke-static {v3}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+-move-result-object v3
+ invoke-interface {v10, v7}, Landroidx/compose/runtime/Composer;->changed(Ljava/lang/Object;)Z
+
+Class: com/android/systemui/samsung/quicksetting/ui/panel/SecQuickSettingHeaderKt
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,2 @@
+ check-cast v12, Lkotlin/jvm/functions/Function2;
+-invoke-static {v10, v3, v12}, Landroidx/compose/runtime/EffectsKt;->LaunchedEffect(Landroidx/compose/runtime/Composer;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
++invoke-static {v10, v7, v12}, Lio/on9/panel/AnahtarliEtki;->launch(Landroidx/compose/runtime/Composer;Landroidx/compose/runtime/State;Lkotlin/jvm/functions/Function2;)V
+
+Class: com/android/systemui/samsung/quicksetting/ui/panel/SecQuickSettingHeaderKt
+Method: HeaderContainer$applyStyle(Landroid/widget/TextView;Landroid/content/res/Configuration;IZFLjava/lang/String;)V
+Operation: replace the lines below
+Places: 1
+@@ -1,2 +1,1 @@
+-invoke-virtual {p0, p4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+ iget p1, p1, Landroid/content/res/Configuration;->fontWeightAdjustment:I
+
+Class: com/android/systemui/samsung/quicksetting/ui/SecQuickSettingScene$Content$1$2$2$1
+Operation: replace the lines below
+Places: 1
+@@ -1,9 +1,1 @@
+-iget p0, p1, Landroidx/compose/ui/graphics/ReusableGraphicsLayerScope;->translationY:F
+-iget p1, p1, Landroidx/compose/ui/graphics/ReusableGraphicsLayerScope;->alpha:F
+-const-string v0, "), alpha("
+-const-string v1, ")"
+-const-string v2, "[PanelAction] translationY("
+-invoke-static {v2, p0, v0, p1, v1}, Landroidx/appcompat/widget/TooltipPopup$$ExternalSyntheticOutline0;->m(Ljava/lang/String;FLjava/lang/String;FLjava/lang/String;)Ljava/lang/String;
+-move-result-object p0
+-const-string p1, "SecQuickSettingScene"
+-invoke-static {p1, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++nop
+
+Class: com/android/systemui/shade/SecPanelSplitHelper
+Method: slide$1(I)V
+Operation: replace the lines below
+Places: 1
+@@ -1,10 +1,1 @@
+-invoke-static {p1}, Lcom/android/systemui/shade/PanelTransitionState;->toString(I)Ljava/lang/String;
+-move-result-object v0
+-const/16 v1, 0xa
+-const-string v2, " - "
+-invoke-static {v1, v2}, Landroid/os/Debug;->getCallers(ILjava/lang/String;)Ljava/lang/String;
+-move-result-object v1
+-const-string/jumbo v2, "slide ( "
+-const-string v3, " )\n"
+-const-string v4, "SecPanelSplitHelper"
+-invoke-static {v2, v0, v3, v1, v4}, Lcom/android/settingslib/volume/MediaSessions$H$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++nop

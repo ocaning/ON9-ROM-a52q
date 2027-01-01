@@ -30,3 +30,14 @@ Changed bytes:
 | File | Offset | Old | New |
 | --- | --- | --- | --- |
 | `/system/lib64/libgui.so` | `0xfb618` | `08e540b91f01096be1190054` | `09e500b91f2003d51f2003d5` |
+
+## Video download crash in the 64 bit libstagefright
+
+WhatsApp crashed while downloading a video: the 64 bit codec loop read 512 bytes into a 255 byte stack buffer in `ACodec::reconfigEncoder4OtherApps`, and FORTIFY killed the process. As in the 32 bit fix above, the read length now comes from the size of the buffer minus one: `mov w2, #0x200` at `0xf2344` becomes `mov w4, #0xff`, and at `0xf234c` the old `mov w4, #0xff` becomes `sub w2, w4, #1`. The 32 bit decoder already had its fix.
+
+Changed bytes:
+
+| File | Offset | Old | New |
+| --- | --- | --- | --- |
+| `/system/lib64/libstagefright.so` | `0xf2344` | `02408052` | `e41f8052` |
+| `/system/lib64/libstagefright.so` | `0xf234c` | `e41f8052` | `82040051` |

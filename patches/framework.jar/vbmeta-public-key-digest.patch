@@ -1,0 +1,20 @@
+# Set Build.VBMETA_PUBLIC_KEY_DIGEST from the phone's vbmeta digest
+#
+# Duck System Properties: Build.VBMETA_PUBLIC_KEY_DIGEST stays "unknown" while ro.boot.vbmeta.public_key_digest shows the real digest. Build's clinit now sets the same field to the device's vbmeta public key digest; one contradiction is gone.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: android/os/Build
+Method: <clinit>()V
+Operation: replace the lines below
+Places: 1
+@@ -1,8 +1,3 @@
+-    const-string/jumbo v0, "ro.boot.vbmeta.public_key_digest"
+-
+-    .line 198
+-    invoke-static {v0}, Landroid/os/Build;->getString(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string/jumbo v0, "e34e9d3145f8c34471e0a7c5ae61aa5119e5c0308be4a701952d8eb4889dffe8"
+ 
+     sput-object v0, Landroid/os/Build;->VBMETA_PUBLIC_KEY_DIGEST:Ljava/lang/String;

@@ -89,7 +89,6 @@ abstract class Sayfa extends Activity {
 
     void baglanti(CharSequence baslik, CharSequence aciklama, Runnable is) { LinearLayout s = satir(baslik, aciklama, null); s.setBackgroundResource(R.drawable.satir); s.setOnClickListener(v -> is.run()); }
     void baglanti(int baslik, int aciklama, Class<? extends Activity> hedef) { baglanti(getString(baslik), getString(aciklama), () -> startActivity(new Intent(this, hedef))); }
-    void uyari(int baslik, int aciklama, Runnable is) { yeniKart(R.drawable.kart_uyari); baglanti(getString(baslik), getString(aciklama), is); kart = null; }
 
     interface Yazici { boolean yaz(boolean acik); }
     /** Anahtarlı satır. Yazma başarısızsa anahtar eski yerine döner. */

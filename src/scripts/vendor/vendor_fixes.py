@@ -19,8 +19,8 @@ def tek(s, a, b):
     assert len(a) == len(b), (len(a), len(b))
     return s.replace(a, b)
 
-# 1) Perf HAL: walt_low_latency_task_threshold (0x3/0x36) onceden burada Supported="no" yapiliyordu.
-#    Cekirdek bu dugumu sagliyor, bu yuzden targetresourceconfigs.xml STOK haliyle kalir;
+# 1) Perf HAL: v3'e kadar walt_low_latency_task_threshold (0x3/0x36) burada Supported="no" yapiliyordu.
+#    v3.1: kernel (legion29ll) bu dugumu sagliyor, bu yuzden targetresourceconfigs.xml STOK haliyle kalir;
 #    dugumun SELinux etiketi asagida (4) proc_sched yapilir ki perf HAL yazabilsin.
 
 # 2) Ses: S23 ses sisteminin tanimadigi sec_voice_communication on-isleme blogu yorum yapilir.
@@ -52,7 +52,7 @@ p = 'etc/selinux/vendor_sepolicy.cil'; o = oku(p); s = o
 e1 = b'(genfscon sysfs /devices/platform/soc/99c000.i2c/i2c-26/26-0066/max77705-charger/power_supply/otg (u object_r sysfs_ss_writable ((s0) (s0))))'
 e2 = b''
 y1 = b'(genfscon sysfs /devices/platform/soc/890000.i2c/i2c-22/22-0049/sm5714-charger/power_supply/otg (u object_r sysfs_ss_writable ((s0) (s0))))'
-# Cekirdegin yeni /proc/sys/kernel/walt_low_latency_task_threshold dugumu diger sched_* dugumleri gibi
+# v3.1: kernel'in yeni /proc/sys/kernel/walt_low_latency_task_threshold dugumu diger sched_* dugumleri gibi
 # proc_sched etiketlenir (perf HAL: allow vendor_hal_perf_default proc_sched_30_0 file rw). Yeri, asagida
 # bosaltilan ilk max77705 satirindan alinir.
 y2 = b'(genfscon proc /sys/kernel/walt_low_latency_task_threshold (u object_r proc_sched ((s0) (s0))))'

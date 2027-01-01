@@ -46,3 +46,16 @@ Added, origin: stock S23 software of the previous Android version, unmodified
 - `/system/system_ext/etc/selinux/mapping/30.0.compat.cil`
 
 The script takes the 30.0 groups of the previous version and adds the types that Android 17 later put into its 31.0 mapping. Groups that the vendor does not declare are not written, and types that Android 17 dropped are declared. Names that the vendor declares and no group covers are tied to the type of the same name if Android 17 has one.
+
+## Boot image kernel command line and fstab
+
+For ON9 1.7 and later, the boot image carries four Android boot values:
+
+```
+androidboot.flash.locked=1
+androidboot.warranty_bit=0
+androidboot.vbmeta.device_state=locked
+androidboot.verifiedbootstate=green
+```
+
+The `avb` flag is removed from the `system`, `product`, `vendor`, `odm`, `prism` and `optics` lines of `fstab.default` in the boot ramdisk, as on the stock A52 software. Without that, init rejects the modified system because of the green verified boot state and the phone stops at the boot logo. The kernel and dtb are the ON9 Kernel 1.6 ones and `dtbo.img` stays the stock file.

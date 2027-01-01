@@ -168,7 +168,8 @@ typedef struct { u64 yer, kal; u8 *g, *p, *e, *o; size_t k; u64 bb, top; int bn,
 #ifndef GIRB
 #define GIRB GB                       /* girdi arabellegi; sinamada kucultulur ki arabellek sinirlari sik denensin */
 #endif
-static int doldur(Acici *s) { size_t n = s->kal < GIRB ? s->kal : GIRB; if (!n) return 0; if (pk_oku(s->g, s->yer, n)) return -1; s->yer += n; s->kal -= n; s->p = s->g; s->e = s->g + n; return 1; }
+static int ac_fd = -1;                /* 0 ve ustu: sikistirilmis veri paketten degil, bu dosyadan (boot bolumu) okunur */
+static int doldur(Acici *s) { size_t n = s->kal < GIRB ? s->kal : GIRB; if (!n) return 0; if (ac_fd < 0 ? pk_oku(s->g, s->yer, n) : tam_oku(ac_fd, s->g, n, s->yer)) return -1; s->yer += n; s->kal -= n; s->p = s->g; s->e = s->g + n; return 1; }
 static inline int bit_al(Acici *s) {
 #ifndef ESKI_HATA
     if (s->bn > 56) return 0;           /* bn 64 olabilir (yavas yol 56'dan 64'e doldurur); asagidaki v << 64 veriyi bozardi */
@@ -178,8 +179,6 @@ static inline int bit_al(Acici *s) {
     return 0;
 }
 static inline u32 bit(Acici *s, int n) { u32 v = s->bb & (((u64)1 << n) - 1); s->bb >>= n; s->bn -= n; return v; }
-/* Huffman table setup and the slow decode path follow the method of puff.c, Copyright (C) 2002-2013 Mark Adler,
-   zlib licence (LICENSES/Zlib.txt). This is an altered version, written for streaming and with a fast table. */
 static int huf_kur(Huf *h, const u8 *l, int n) {
     u16 y[16]; int kal = 1; memset(h->say, 0, sizeof h->say); memset(h->hiz, 0, sizeof h->hiz); for (int i = 0; i < n; i++) h->say[l[i]]++;
     h->say[0] = 0; for (int i = 1; i < 16; i++) { kal = kal * 2 - h->say[i]; if (kal < 0) return -1; }
@@ -271,6 +270,34 @@ static u8 *al(const char *ad, u64 *boy) {
     Girdi *g = bul(ad); Bellek b = {0}; void *v; if (!g || g->ab > 128 * MB || posix_memalign(&v, 4096, g->ab + 4096)) return 0; b.b = v; b.cap = g->ab; memset(b.b + g->ab, 0, 4096);
     if (g->yontem == 0) { if (pk_oku(b.b, g->veri, g->sb)) return 0; b.n = g->sb; } else if (ac(g->veri, g->sb, bellege, &b, 0)) return 0;
     if (b.n != g->ab || crc(0, b.b, b.n) != g->crc) return 0; *boy = b.n; return b.b;
+}
+
+/* ---- takili cekirdek: kucuk OTA, baskasinin cekirdeginin ustune yazmaz ---- */
+#define BIZIM "-stok-a52"
+typedef struct { char ad[80], son[80]; size_t n, k; int bizim; } Surum;
+/* "Linux version 4.14.190-stok-a52 (" yazisini parca parca gelen veride arar */
+static int surum_ara(void *a, const u8 *p, size_t n) {
+    static const char B[] = "Linux version "; Surum *s = a;
+    for (; n--; p++) {
+        if (s->n < sizeof B - 1) { s->n = *p == B[s->n] ? s->n + 1 : *p == 'L'; continue; }
+        if (*p > ' ' && *p < 127 && s->k < sizeof s->ad - 1) { s->ad[s->k++] = *p; continue; }
+        s->ad[s->k] = 0; if (isdigit((u8)s->ad[0])) { strcpy(s->son, s->ad); if (strstr(s->ad, BIZIM)) return s->bizim = 1; }
+        s->n = *p == 'L'; s->k = 0;
+    }
+    return 0;
+}
+/* 1: boot'ta baskasinin cekirdegi var. Bizimkiyse ya da okunamiyorsa (yarim kalmis yazma) 0 */
+static int baska_cekirdek(char *ad, size_t adn) {
+    static const u32 SK[] = {0x184c2102, 0x184d2204, 0x587a37fd, 0xfd2fb528}; static u8 h[4096], g[4096]; int f = bol_ac("boot", O_RDONLY), sk = 0; Surum s = {0}; u8 *b = 0;   /* lz4 (iki tur), xz, zstd */
+    if (f < 0 || tam_oku(f, h, sizeof h, 0) || memcmp(h, "ANDROID!", 8)) goto son;
+    u32 surum = r32(h + 40); u64 n = r32(h + 8), o = surum == 3 || surum == 4 ? 4096 : r32(h + 36);
+    if (n < sizeof g || o < 2048 || o > 65536 || o + n > bol_boy("boot") || tam_oku(f, g, sizeof g, o)) goto son;
+    for (int i = 0; i < 4; i++) sk |= r32(g) == SK[i];
+    if (g[0] == 0x1f && g[1] == 0x8b && g[2] == 8) {
+        size_t i = 10; if (g[3] & 4) i += 2 + r16(g + i); for (int k = 8; k <= 16; k *= 2) if (g[3] & k) { while (i < sizeof g && g[i]) i++; i++; } if (g[3] & 2) i += 2;
+        if (i < sizeof g) { ac_fd = f; ac(o + i, n - i, surum_ara, &s, 0); ac_fd = -1; }
+    } else if (!sk && (b = malloc(MB))) for (u64 i = 0; i < n; i += MB) if (tam_oku(f, b, n - i < MB ? n - i : MB, o + i) || surum_ara(&s, b, n - i < MB ? n - i : MB)) break;
+son: if (f >= 0) close(f); free(b); snprintf(ad, adn, "%s", s.son[0] ? s.son : "?"); return !s.bizim && (sk || s.son[0]);
 }
 
 /* ---- paket.txt ---- */
@@ -389,7 +416,7 @@ int main(int c, char **v) {
     free(dolu); snprintf(b, sizeof b, "p%d.gz", parca); liste |= !!bul(b); snprintf(b, sizeof b, "p%d.br", parca); if (liste || bul(b)) dur("N01", "Paketin parca listesi bozuk.", "Package part list is corrupted.");
     /* 2) butun paket: once denetim, sonra yazma */
     yaz("Paket denetleniyor... / Checking package..."); or_bas = 0.02; or_en = yamali ? 0.10 : 0.15; is_top = pboy; kos(denetci); if (bozuk) { fprintf(stderr, "ON9: bozuk girdi %s\n", bozuk_ad); dur("N06", "Paket bozuk, telefona hicbir sey yazilmadi. Yeniden indirin.", "Package is corrupted, nothing was written. Download again."); }
-    struct { const char *im, *bol; u8 *v; u64 n; char oz[65]; } K3[] = {{"tablo", "super"}, {"dtbo", "dtbo"}, {"boot", "boot"}}; const int k3n = farkli && !bul("boot.img") ? 1 : 3;   /* cekirdek degismediyse fark paketinde boot ve dtbo yoktur */
+    struct { const char *im, *bol; u8 *v; u64 n; char oz[65]; } K3[] = {{"tablo", "super"}, {"dtbo", "dtbo"}, {"boot", "boot"}}; int k3n = farkli && !bul("boot.img") ? 1 : 3;   /* cekirdek degismediyse fark paketinde boot ve dtbo yoktur */
     for (int i = 0; i < k3n; i++) { Sha s; char o[65]; snprintf(b, sizeof b, "%s.img", K3[i].im); K3[i].v = al(b, &K3[i].n); snprintf(b, sizeof b, "%s_sha", K3[i].im); if (!K3[i].v || K3[i].n % 4096 || deger(b, K3[i].oz, 65)) dur("N05", "Paket bozuk, telefona hicbir sey yazilmadi.", "Package is corrupted, nothing was written."); sha_bas(&s); sha_ek(&s, K3[i].v, K3[i].n); sha_son(&s, o); if (strcmp(o, K3[i].oz)) dur("N05", "Paket bozuk, telefona hicbir sey yazilmadi.", "Package is corrupted, nothing was written."); }
     if (K3[0].n != MB) dur("N05", "Bolum tablosu bozuk.", "Partition table is corrupted.");
     for (int i = 1; i < k3n; i++) if (K3[i].n > bol_boy(K3[i].bol)) dur("N04", "boot ya da dtbo bolumu yok ya da kucuk.", "boot or dtbo partition is missing or too small.");
@@ -404,6 +431,7 @@ int main(int c, char **v) {
     static const char *hep[] = {"super", "dtbo", "boot"}; for (int i = 0; i < 3; i++) { int f = bol_ac(hep[i], O_RDONLY), s = 0; if (f >= 0) { ioctl(f, BLKROSET, &s); close(f); } }
     yaz("Sistem yaziliyor... / Writing system..."); or_bas = yamali ? 0.85 : 0.15; or_en = 0.95; is_top = veri * 2; kos(yazici); if (bozuk) { fprintf(stderr, "ON9: yazilamayan parca %s\n", bozuk_ad); dur("N08", "Sistem yazilamadi. Recovery'den cikmadan yeniden kurun.", "Writing system failed. Install again before leaving recovery."); }
     }
+    { char c[80]; if (farkli && k3n == 3 && baska_cekirdek(c, sizeof c)) { k3n = 1; yaz("Ozel cekirdek korundu / Custom kernel kept:"); yaz("%s", c); } }
     /* 4) tablo, dtbo, boot */
     for (int i = 0; i < k3n; i++) { char o[65]; int ok = !geri_oku(K3[i].bol, 0, K3[i].n, o, 0) && !strcmp(o, K3[i].oz); for (int d = 0; d < 2 && !ok; d++) { int f = bol_ac(K3[i].bol, O_RDWR | O_DIRECT); if (f < 0) continue; int r = tam_yaz(f, K3[i].v, K3[i].n, 0) || fsync(f); close(f); ok = !r && !geri_oku(K3[i].bol, 0, K3[i].n, o, 0) && !strcmp(o, K3[i].oz); } if (!ok) { fprintf(stderr, "ON9: %s yazilamadi errno=%d\n", K3[i].bol, errno); dur("N09", "Son parcalar yazilamadi. Recovery'den cikmadan yeniden kurun.", "Writing failed. Install again before leaving recovery."); } }
     sync(); oran(1.0); yaz(" "); yaz("%s kuruldu. / installed.", ad); if (!yamali && !farkli) { yaz("Baska ROM'dan geldiysen Format Data yap."); yaz("Other ROM: Format Data."); } return 0;

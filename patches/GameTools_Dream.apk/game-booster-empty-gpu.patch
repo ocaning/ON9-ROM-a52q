@@ -1,0 +1,22 @@
+# Fix Game Booster gauges when the GPU list is empty
+#
+# When the GPU list is empty the average becomes NaN, rounding fails and every value on the Game Booster panel stays at 0. The FPS value already had this check; the GPU value did not.
+#
+# Target: system:/system/priv-app/GameTools_Dream/GameTools_Dream.apk
+
+Class: va/f1
+Operation: replace the lines below
+Places: 1
+@@ -1,6 +1,12 @@
+ cmpl-double v12, v9, v16
+ if-lez v12, :cond_33e
+ goto :goto_33f
+ :cond_33e
++invoke-static {v9, v10}, Ljava/lang/Double;->isNaN(D)Z
++move-result v12
++if-nez v12, :on9_gpu_bos
+ double-to-float v14, v9
++goto :goto_33f
++:on9_gpu_bos
++const/4 v14, 0x0
+ :goto_33f

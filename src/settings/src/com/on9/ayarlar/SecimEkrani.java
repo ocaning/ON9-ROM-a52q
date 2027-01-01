@@ -54,8 +54,8 @@ public final class SecimEkrani extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         String ad = getIntent().getStringExtra(AD);                                          // yalnız üç bilinen anahtar yazılabilir
-        boolean oyunlar = Anahtar.OYUNLAR.equals(ad), kurulan = oyunlar || Anahtar.GOREMEYEN.equals(ad);
-        anahtar = oyunlar ? Anahtar.OYUNLAR : kurulan ? Anahtar.GOREMEYEN : Anahtar.GIZLENEN; setTitle(oyunlar ? R.string.oyunlar : kurulan ? R.string.goremeyen : R.string.gizlenen); secili = Ayar.liste(this, anahtar);
+        boolean oyunlar = Anahtar.OYUNLAR.equals(ad);
+        anahtar = oyunlar ? Anahtar.OYUNLAR : Anahtar.GIZLENEN; setTitle(oyunlar ? R.string.oyunlar : R.string.gizlenen); secili = Ayar.liste(this, anahtar);
         LinearLayout k = new LinearLayout(this); k.setOrientation(LinearLayout.VERTICAL); k.addView(Sayfa.baslikSatiri(this, getTitle(), true));
         EditText ara = new EditText(this); ara.setHint(R.string.ara); ara.setSingleLine(true); ara.setTextColor(getColor(R.color.yazi)); ara.setHintTextColor(getColor(R.color.yazi2)); ara.setBackgroundResource(R.drawable.kart);
         int p = Sayfa.dp(this, 18); ara.setPadding(p, p * 2 / 3, p, p * 2 / 3); LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(-1, -2); ap.bottomMargin = p * 2 / 3; k.addView(ara, ap);
@@ -72,16 +72,16 @@ public final class SecimEkrani extends Activity {
             @Override public void afterTextChanged(Editable e) { suz(e.toString()); }
         });
         setContentView(k); Sayfa.kenar(k);
-        new Thread(() -> { List<Oge> y = yukle(kurulan, oyunlar); runOnUiThread(() -> { if (isDestroyed()) return; hepsi.addAll(y); durum.setVisibility(View.GONE); suz(ara.getText().toString()); }); }, "liste").start();
+        new Thread(() -> { List<Oge> y = yukle(oyunlar); runOnUiThread(() -> { if (isDestroyed()) return; hepsi.addAll(y); durum.setVisibility(View.GONE); suz(ara.getText().toString()); }); }, "liste").start();
     }
 
-    /** Göremeyen ve oyun listelerinde yalnız kullanıcının kurdukları vardır: sistem uygulamasını kör etmek telefonu bozabilir (kanca da ayrıca reddeder). */
-    private List<Oge> yukle(boolean kurulan, boolean oyunlar) {
+    /** Gizleme ve oyun listelerinde yalnız kullanıcının kurdukları vardır: sistem uygulamasını kör etmek telefonu bozabilir (kanca da ayrıca reddeder). */
+    private List<Oge> yukle(boolean oyunlar) {
         PackageManager pm = getPackageManager(); Set<String> acilan = new HashSet<>(); List<Oge> l = new ArrayList<>();
         for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) acilan.add(r.activityInfo.packageName);
         for (ApplicationInfo a : pm.getInstalledApplications(0)) {
             boolean sistem = (a.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
-            if (kurulan ? sistem : sistem && !acilan.contains(a.packageName) && !a.packageName.startsWith("com.on9.")) continue;
+            if (oyunlar ? sistem : sistem && !acilan.contains(a.packageName) && !a.packageName.startsWith("com.on9.")) continue;
             Oge o = new Oge(); o.paket = a.packageName; o.ad = String.valueOf(a.loadLabel(pm)); o.simge = a.loadIcon(pm); o.oyun = oyunlar && a.category == ApplicationInfo.CATEGORY_GAME; l.add(o);
         }
         Collator c = Collator.getInstance(); Set<String> once = secili;

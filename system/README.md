@@ -11,6 +11,7 @@ These pages list the changes that ON9 makes to the stock Galaxy S23 system and p
 | VNDK 30 package | [boot.md](boot.md#vndk-30-package) |
 | Suspend service with the old interface | [boot.md](boot.md#suspend-service-with-the-old-interface) |
 | SELinux mapping for the A52 vendor policy | [boot.md](boot.md#selinux-mapping-for-the-a52-vendor-policy) |
+| Boot image command line and fstab | [boot.md](boot.md#boot-image-kernel-command-line-and-fstab) |
 | A52 framework overlay | [base.md](base.md#a52-framework-overlay) |
 | S23 hotspot overlay | [base.md](base.md#s23-hotspot-overlay) |
 | Wi-Fi Aware marked as unavailable | [base.md](base.md#wi-fi-aware-marked-as-unavailable) |
@@ -34,6 +35,7 @@ These pages list the changes that ON9 makes to the stock Galaxy S23 system and p
 | Video recording crash in the 32 bit mediaserver | [video.md](video.md#video-recording-crash-in-the-32-bit-mediaserver) |
 | Green picture in protected video | [video.md](video.md#green-picture-in-protected-video) |
 | Video surface change | [video.md](video.md#video-surface-change) |
+| Video download crash in the 64 bit libstagefright | [video.md](video.md#video-download-crash-in-the-64-bit-libstagefright) |
 | Fingerprint light layer | [fingerprint_display.md](fingerprint_display.md#fingerprint-light-layer) |
 | Qualcomm display extension turned off | [fingerprint_display.md](fingerprint_display.md#qualcomm-display-extension-turned-off) |
 | Audio effects tuned for the A52 | [audio.md](audio.md#audio-effects-tuned-for-the-a52) |
@@ -51,6 +53,7 @@ These pages list the changes that ON9 makes to the stock Galaxy S23 system and p
 | Sensor listener registration | [sensors_font.md](sensors_font.md#sensor-listener-registration) |
 | Choco cooky font | [sensors_font.md](sensors_font.md#choco-cooky-font) |
 | ON9 Settings app | [on9_settings.md](on9_settings.md#on9-settings-app) |
+| Hide root traces and its boot files | [on9_settings.md](on9_settings.md#hide-root-traces) |
 | Thermal policy files | [thermal_fun_mode.md](thermal_fun_mode.md#thermal-policy-files) |
 | Snap plugin for Fun mode | [thermal_fun_mode.md](thermal_fun_mode.md#snap-plugin-for-fun-mode) |
 | ICCC request numbers | [iccc.md](iccc.md#iccc-request-numbers) |

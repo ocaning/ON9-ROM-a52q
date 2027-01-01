@@ -15,22 +15,22 @@ Changed lines in `/system/etc/selinux/plat_property_contexts`:
 Set in `/system/build.prop`:
 
 ```properties
-ro.on9.surum=1.5
-ro.on9.surum_kodu=10500
-ro.on9.tarih=20261229
-ro.build.display.id=ON9_1.5.CP2A.260605.016.S911BXXUAGZIF
+ro.on9.surum=1.8
+ro.on9.surum_kodu=10800
+ro.on9.tarih=20261231
+ro.build.display.id=ON9_1.8.CP2A.260605.016.S911BXXUAGZIF
 ```
 
 Set in `/product/etc/build.prop`:
 
 ```properties
-ro.build.display.id=ON9_1.5.CP2A.260605.016.S911BXXUAGZIF
+ro.build.display.id=ON9_1.8.CP2A.260605.016.S911BXXUAGZIF
 ```
 
 Set in `/system/system_ext/etc/build.prop`:
 
 ```properties
-ro.system_ext.build.fingerprint=samsung/dm1qxxx/qssi:17/CP2A.260605.016/S911BXXUAGZIF.ON9.10500:user/release-keys
+ro.system_ext.build.fingerprint=samsung/dm1qxxx/qssi:17/CP2A.260605.016/S911BXXUAGZIF.ON9.10800:user/release-keys
 ```
 
 ## Boot log

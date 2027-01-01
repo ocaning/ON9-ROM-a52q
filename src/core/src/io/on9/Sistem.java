@@ -1,7 +1,6 @@
 package io.on9;
 
 import android.app.ActivityThread;
-import android.app.Application;
 import android.app.IActivityManager;
 import android.content.BroadcastReceiver;
 import android.content.ContentResolver;
@@ -10,6 +9,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.database.ContentObserver;
 import android.net.Uri;
 import android.os.Binder;
@@ -24,23 +24,24 @@ import android.view.IWindowManager;
 
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 /** system_server tarafı: ayarları arka planda okur, {@link Durum} yayınlar. Açılış yolunda bekleyen hiçbir iş yapmaz. */
 final class Sistem {
     private static final String ARAYUZ = "com.android.systemui";
-    /** Bu kadar açılış art arda yarıda kalırsa özellikler kapalı başlar. */
-    private static final int ESIK = 3;
-    private static final long SAGLAM_MS = 180_000L;
     /** Anahtara art arda dokunulursa arayüz bir kez yenilenir. */
     private static final long YENILE_MS = 800L;
 
     private static volatile Context baglam;
     private static Handler isci;
-    private static boolean sayildi, guvenliKip;
-    /** Yeni başlayan sistem uygulamalarına verilecek değer; açılış sayacına girmez, iki değer de stok kod yoludur. */
+    /** Yeni başlayan sistem uygulamalarına verilecek değer; iki değer de stok kod yoludur. */
     static volatile boolean canliBulanik;
     private static boolean arayuzdeki;                                                    // calisan SystemUI'nin degeri, yalniz isci is parcaciginda
+    /** Ana ekrana verilecek animasyon turu; null ise floating_feature.xml'deki deger surer. */
+    static volatile String anaEkranAnim;
+    private static String anaEkrandaki;                                                   // calisan ana ekranin degeri, yalniz isci is parcaciginda
     private Sistem() {}
 
     static void basla(Context c) {
@@ -54,12 +55,17 @@ final class Sistem {
 
     private static void ilk() {
         canliBulanik = arayuzdeki = acik(Anahtar.CANLI_BULANIK);
+        anaEkranAnim = anaEkrandaki = animasyon();
         yukle();
         try {
             ContentResolver r = baglam.getContentResolver();
             final Runnable y = new Runnable() { @Override public void run() { arayuzuYenile(); } };
             r.registerContentObserver(Uri.withAppendedPath(Settings.Global.CONTENT_URI, Anahtar.CANLI_BULANIK), false, new ContentObserver(isci) {
                 @Override public void onChange(boolean kendi) { canliBulanik = acik(Anahtar.CANLI_BULANIK); isci.removeCallbacks(y); isci.postDelayed(y, YENILE_MS); }
+            });
+            final Runnable z = new Runnable() { @Override public void run() { anaEkraniYenile(); } };
+            r.registerContentObserver(Uri.withAppendedPath(Settings.Global.CONTENT_URI, Anahtar.ANA_EKRAN_ANIM), false, new ContentObserver(isci) {
+                @Override public void onChange(boolean kendi) { anaEkranAnim = animasyon(); isci.removeCallbacks(z); isci.postDelayed(z, YENILE_MS); }
             });
             ContentObserver g = new ContentObserver(isci) { @Override public void onChange(boolean kendi) { yukle(); } };
             for (String a : Anahtar.SISTEM) r.registerContentObserver(Uri.withAppendedPath(Settings.Global.CONTENT_URI, a), false, g);
@@ -77,6 +83,12 @@ final class Sistem {
 
     private static boolean acik(String ad) {
         try { return Settings.Global.getInt(baglam.getContentResolver(), ad, 0) == 1; } catch (Throwable t) { return false; }
+    }
+
+    /** secili animasyon turu; hic secilmediyse ya da deger taninmiyorsa null */
+    private static String animasyon() {
+        try { int n = Settings.Global.getInt(baglam.getContentResolver(), Anahtar.ANA_EKRAN_ANIM, -1); return n >= 0 && n < Kanca.ANIM.length ? Kanca.ANIM[n] : null; }
+        catch (Throwable t) { return null; }
     }
 
     /** secili telefonun kimligi; kapaliysa ya da deger taninmiyorsa null */
@@ -97,22 +109,32 @@ final class Sistem {
     private static Durum oku() {
         boolean ge = acik(Anahtar.GUVENLI_EKRAN), gs = acik(Anahtar.GORUNTU_SESSIZ), sd = acik(Anahtar.SURUM_DUSURME), es = acik(Anahtar.ESKI_SDK),
                 as = acik(Anahtar.ASKS), gl = acik(Anahtar.GELISTIRICI_GIZLE), gz = acik(Anahtar.GIZLEME);
-        boolean bo = acik(Anahtar.BILDIRIM_ONCELIK);                                      // yalniz sayac icin: degeri NmRune bir kez okur
         String[] tel = telefon();
-        if (!(ge || gs || sd || es || as || gl || gz || bo || tel != null)) return Durum.KAPALI;         // hicbiri acik degilse yazma da yok, stok gibi
-        if (!sayildi) { sayildi = true; guvenliKip = !acilisSay(baglam, Anahtar.SAYAC_SISTEM, isci); }
-        if (guvenliKip) { Log.w(Kanca.ETIKET, "art arda yarim acilis: ozellikler kapali basladi"); return Durum.KAPALI; }
+        if (!(ge || gs || sd || es || as || gl || gz || tel != null)) return Durum.KAPALI;         // hicbiri acik degilse yazma da yok, stok gibi
 
         PackageManager pm = baglam.getPackageManager();
         int arayuz = kimlik(pm, ARAYUZ);
         if (arayuz < 0) ge = false;                                                       // PIN ekraninin sahibi bilinmeden koruma kaldirilmaz
-        int[] goremeyen = new int[0]; Map<String, Integer> gizlenen = new HashMap<>();
+        int[] gorebilen = new int[0]; Map<String, Integer> gizlenen = new HashMap<>();
         if (gz) {
-            goremeyen = kimlikler(pm, Anahtar.GOREMEYEN);                                 // sistem uygulamalari kor edilmez, telefon bozulur
+            gorebilen = gorebilenler(pm);
             for (String p : liste(Anahtar.GIZLENEN)) gizlenen.put(p, kimlik(pm, p));
         }
-        return new Durum(ge, gs, sd, es, as, gl, gz && goremeyen.length > 0 && Kanca.dolu(gizlenen), arayuz, goremeyen, gizlenen,
+        return new Durum(ge, gs, sd, es, as, gl, gz && Kanca.dolu(gizlenen), arayuz, gorebilen, gizlenen,
                 tel == null ? new int[0] : kimlikler(pm, Anahtar.OYUNLAR), tel);
+    }
+
+    /** Gizlenenleri her zaman gorebilenler: ana ekran, ON9 Ayarlari ve dosya/indirme icin iki sistem parcasi. */
+    private static final String[] GOREBILEN = {Kanca.ANA_EKRAN, "com.on9.ayarlar",
+            "com.google.android.providers.media.module", "com.android.providers.downloads"};
+
+    private static int[] gorebilenler(PackageManager pm) {
+        Set<String> p = new HashSet<>(Arrays.asList(GOREBILEN));
+        for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
+                PackageManager.MATCH_DIRECT_BOOT_AWARE | PackageManager.MATCH_DIRECT_BOOT_UNAWARE)) p.add(r.activityInfo.packageName);
+        int n = 0; int[] l = new int[p.size()];
+        for (String x : p) { int k = kimlik(pm, x); if (k >= Durum.ILK_UYGULAMA) l[n++] = k; }
+        l = Arrays.copyOf(l, n); Arrays.sort(l); return l;
     }
 
     /** Listedeki paketlerden kullanicinin kurduklari, sirali appId olarak; sistem uygulamalari atlanir. */
@@ -152,34 +174,26 @@ final class Sistem {
     private static void arayuzuYenile() {
         if (arayuzdeki == canliBulanik) return;
         try {
-            // bilerek yeniden baslatma yarim acilis sayilmaz; esik zaten asildiysa sifirlama kullanicinindir
-            ContentResolver r = baglam.getContentResolver(); int n = Settings.Global.getInt(r, Anahtar.SAYAC_ARAYUZ, 0);
-            if (n > 0 && n < ESIK) Settings.Global.putInt(r, Anahtar.SAYAC_ARAYUZ, 0);
             IActivityManager am = IActivityManager.Stub.asInterface(ServiceManager.getService("activity"));
             am.killApplicationProcess(ARAYUZ, baglam.getPackageManager().getPackageUid(ARAYUZ, 0));
             arayuzdeki = canliBulanik;
         } catch (Throwable t) { Log.e(Kanca.ETIKET, "arayuz", t); }
     }
 
-    /** Sayaci artirir; esik asildiysa false. Surec SAGLAM_MS ayakta kalirsa sayac sifirlanir. */
-    private static boolean acilisSay(final Context c, final String ad, Handler h) {
-        final ContentResolver r = c.getContentResolver();
-        int n = Settings.Global.getInt(r, ad, 0);
-        if (n >= ESIK) return false;                                                      // kullanici ON9 Ayarlari'ndan sifirlayana kadar kapali
-        Settings.Global.putInt(r, ad, n + 1);
-        h.postDelayed(new Runnable() { @Override public void run() { try { Settings.Global.putInt(r, ad, 0); } catch (Throwable t) { Log.e(Kanca.ETIKET, "sayac", t); } } }, SAGLAM_MS);
-        return true;
+    /** Ana ekran animasyon turunu yalniz acilirken okur; sureci kapanir, sistem yeniden baslatir. */
+    private static void anaEkraniYenile() {
+        String yeni = anaEkranAnim;
+        if (yeni == null ? anaEkrandaki == null : yeni.equals(anaEkrandaki)) return;
+        try {
+            IActivityManager am = IActivityManager.Stub.asInterface(ServiceManager.getService("activity"));
+            am.killApplicationProcess(Kanca.ANA_EKRAN, baglam.getPackageManager().getPackageUid(Kanca.ANA_EKRAN, 0));
+            anaEkrandaki = yeni;
+        } catch (Throwable t) { Log.e(Kanca.ETIKET, "anaEkran", t); }
     }
 
     static boolean bildirimOnceligi() {
-        boolean sistem = Process.myUid() == Process.SYSTEM_UID;
-        Context c = sistem ? baglam : ActivityThread.currentApplication();                // sistemde saglayici kurulmadan sorulursa stok
-        if (c == null || Settings.Global.getInt(c.getContentResolver(), Anahtar.BILDIRIM_ONCELIK, 0) != 1) return false;
-        if (sistem) return Settings.Global.getInt(c.getContentResolver(), Anahtar.SAYAC_ARAYUZ, 0) < ESIK
-                && Settings.Global.getInt(c.getContentResolver(), Anahtar.SAYAC_SISTEM, 0) < ESIK;
-        // yan surecler (ekran goruntusu gibi) kisa omurludur, saysalar sayac hic sifirlanmazdi: yalniz ana surec sayar
-        if (!ARAYUZ.equals(Application.getProcessName())) return Settings.Global.getInt(c.getContentResolver(), Anahtar.SAYAC_ARAYUZ, 0) < ESIK;
-        return acilisSay(c, Anahtar.SAYAC_ARAYUZ, new Handler(android.os.Looper.getMainLooper()));
+        Context c = Process.myUid() == Process.SYSTEM_UID ? baglam : ActivityThread.currentApplication();   // sistemde saglayici kurulmadan sorulursa stok
+        return c != null && Settings.Global.getInt(c.getContentResolver(), Anahtar.BILDIRIM_ONCELIK, 0) == 1;
     }
 
     static boolean yazabilir(int uid) {

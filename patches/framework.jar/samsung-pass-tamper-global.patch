@@ -1,0 +1,9 @@
+# Report Samsung Pass as not tampered from the boot class path
+#
+# Samsung Pass and AuthFramework ask one place for the tamper decision: com.samsung.android.authfw.trustzone.TzUtil.isDeviceTampered. Our class of the same name in the boot class path shadows Samsung's and returns Boolean.FALSE, so the root warning is gone with any SamsungPass or AuthFramework version. No APK patch is needed for it; this is my own smali. KnoxPatch and similar projects are not used.
+#
+# Target: system:/system/framework/framework.jar
+
+Class: com/samsung/android/authfw/trustzone/TzUtil
+Operation: add my own class
+The source is in src/core/smali.

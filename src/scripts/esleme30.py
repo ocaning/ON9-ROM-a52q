@@ -5,7 +5,7 @@ Girdi: S23 8.5 mapping/30.0.cil + 31.0.cil, S23 9.0 mapping/31.0.cil, A52 vendor
 Kural: 8.5'in 30.0 gruplari + 9.0'in 31.0'a sonradan ekledigi tipler; vendor'un bildirmedigi gruplar yazilmaz; 9.0'da kalkmis tipler bildirilir;
 vendor'un bildirip kimsenin karsilamadigi adlar, 9.0'da ayni adli tip varsa birebir baglanir."""
 import re, sys, os
-S, P, V, C = sys.argv[1:5]; F8 = 'stock/s23_previous/'
+S, P, V, C = sys.argv[1:5]; F8 = '/root/sihirbaz/fw/'
 oku = lambda p: open(p, errors='replace').read()
 BOL = {'plat': (S + '/system/etc/selinux/', F8 + 'x_system/system/system/etc/selinux/', 'plat_sepolicy.cil'),
        'system_ext': (S + '/system/system_ext/etc/selinux/', F8 + 'x_system_ext/system_ext/etc/selinux/', 'system_ext_sepolicy.cil'),

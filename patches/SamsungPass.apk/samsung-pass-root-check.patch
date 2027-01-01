@@ -1,0 +1,11 @@
+# Report the Samsung Pass root check as not rooted
+#
+# Samsung Pass's own isRooted() gate checks AuthFramework's answer and also the key_sysscope_scan_result setting left by SysScope. ON9 has no SysScope app; the gate is still pinned to false so it does not depend on the secure-world answer.
+#
+# Target: system:/system/priv-app/SamsungPass/SamsungPass.apk
+
+Class: com/samsung/android/samsungpass/common/framework/authfw/FrameworkUtils
+Method: isRooted()Z
+Operation: insert the lines below at the start of the method
++const/4 v0, 0x0
++return v0

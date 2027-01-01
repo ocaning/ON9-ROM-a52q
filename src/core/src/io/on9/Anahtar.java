@@ -19,18 +19,18 @@ public final class Anahtar {
     /** 1 = hızlı panel ve pencereler canlı bulanıklık kullanır (stok S23); 0 = tek görüntü alınıp o bulanıklaştırılır */
     public static final String CANLI_BULANIK = "on9_canli_bulanik";
 
+    /** ana ekranın açma ve kapama animasyonu: {@link Kanca#ANIM} sırası; hiç yazılmadıysa floating_feature.xml'deki değer (LowEnd) sürer */
+    public static final String ANA_EKRAN_ANIM = "on9_ana_ekran_anim";
+
     public static final String GIZLEME = "on9_gizleme";
+    /** açıkken çekirdekteki on9_cloak /data/adb ağacını root olmayan uygulama süreçlerine göstermez; yeniden başlatmada uygulanır */
+    public static final String KOK_GIZLE = "on9_kok_gizle";
     /** virgülle ayrılmış paket adları */
     public static final String GIZLENEN = "on9_gizlenen";
-    public static final String GOREMEYEN = "on9_goremeyen";
 
     /** seçili oyunlara verilecek telefon modeli: 0 = kapalı, 1.. = {@link Durum#TELEFON} sırası */
     public static final String OYUN_KIMLIGI = "on9_oyun_kimligi";
     public static final String OYUNLAR = "on9_oyunlar";
 
-    /** art arda yarıda kalan açılış sayısı; eşik aşılınca özellikler kapalı başlar */
-    public static final String SAYAC_SISTEM = "on9_sayac_sistem";
-    public static final String SAYAC_ARAYUZ = "on9_sayac_arayuz";
-
-    static final String[] SISTEM = {GUVENLI_EKRAN, GORUNTU_SESSIZ, SURUM_DUSURME, ESKI_SDK, ASKS, GELISTIRICI_GIZLE, GIZLEME, GIZLENEN, GOREMEYEN, OYUN_KIMLIGI, OYUNLAR};
+    static final String[] SISTEM = {GUVENLI_EKRAN, GORUNTU_SESSIZ, SURUM_DUSURME, ESKI_SDK, ASKS, GELISTIRICI_GIZLE, GIZLEME, GIZLENEN, OYUN_KIMLIGI, OYUNLAR};
 }

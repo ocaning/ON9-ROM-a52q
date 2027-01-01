@@ -1,0 +1,13 @@
+# Request language packs as the S23 model
+#
+# The language pack request sends the phone model, and the server does not offer Arabic to SM-A525F. The request uses the S23 model the software came from, while the About page still shows the A52.
+#
+# Target: system:/system/priv-app/SecSettings/SecSettings.apk
+
+Class: com/samsung/android/settings/languagepack/appsstub/RequestUrlBuilder
+Method: build()Ljava/lang/String;
+Operation: replace the lines below
+Places: 1
+@@ -1,1 +1,1 @@
+-sget-object v5, Landroid/os/Build;->MODEL:Ljava/lang/String;
++const-string v5, "SM-S911B"

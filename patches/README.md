@@ -69,6 +69,9 @@ Each file starts with a title, the reason for the change and the target path. Af
 | Shorten the panel closing animation | SystemUI.apk | [SystemUI.apk/panel-closing-time.patch](SystemUI.apk/panel-closing-time.patch) |
 | Stop rebuilding every tile while the quick panel opens | SystemUI.apk | [SystemUI.apk/quick-panel-tile-rebuilds.patch](SystemUI.apk/quick-panel-tile-rebuilds.patch) |
 | Empty the recomposition logger of the quick panel | SystemUI.apk | [SystemUI.apk/recomposition-logger.patch](SystemUI.apk/recomposition-logger.patch) |
+| Skip redrawing quick panel tiles whose state has not changed | SystemUI.apk | [SystemUI.apk/quick-panel-unchanged-tile-state.patch](SystemUI.apk/quick-panel-unchanged-tile-state.patch) |
+| Cut repeated header work while the quick panel opens | SystemUI.apk | [SystemUI.apk/quick-panel-header-work.patch](SystemUI.apk/quick-panel-header-work.patch) |
+| Give the quick panel a solid background when live blur is on | SystemUI.apk | [SystemUI.apk/panel-solid-background.patch](SystemUI.apk/panel-solid-background.patch) |
 
 ## Log noise
 
@@ -111,6 +114,9 @@ Each file starts with a title, the reason for the change and the target path. Af
 | Option to hide chosen apps from other apps | services.jar | [services.jar/hide-apps-from-apps.patch](services.jar/hide-apps-from-apps.patch) |
 | Option to turn on notification priority | services.jar | [services.jar/notification-priority.patch](services.jar/notification-priority.patch) |
 | Pass the chosen model name to the chosen game | services.jar | [services.jar/game-model-identity-system.patch](services.jar/game-model-identity-system.patch) |
+| Report Samsung Pass as not tampered from the boot class path | framework.jar | [framework.jar/samsung-pass-tamper-global.patch](framework.jar/samsung-pass-tamper-global.patch) |
+| Set Build.VBMETA_PUBLIC_KEY_DIGEST from the phone's vbmeta digest | framework.jar | [framework.jar/vbmeta-public-key-digest.patch](framework.jar/vbmeta-public-key-digest.patch) |
+| Hide hidden packages from PackageInstaller session validation | services.jar | [services.jar/hide-hidden-packages-from-installer.patch](services.jar/hide-hidden-packages-from-installer.patch) |
 
 ## Samsung apps
 
@@ -121,3 +127,7 @@ Each file starts with a title, the reason for the change and the target path. Af
 | Open text editing and Style in the photo editor | PhotoEditor_AIFull.apk | [PhotoEditor_AIFull.apk/photo-editor-ai-threshold.patch](PhotoEditor_AIFull.apk/photo-editor-ai-threshold.patch) |
 | Keep Now Brief on the home screen | TouchWizHome_2017.apk | [TouchWizHome_2017.apk/now-brief-on-home-screen.patch](TouchWizHome_2017.apk/now-brief-on-home-screen.patch) |
 | Report a newer AI version to the photo editor and Now Brief | framework.jar | [framework.jar/ai-version-for-editor-and-now-brief.patch](framework.jar/ai-version-for-editor-and-now-brief.patch) |
+| Fix Game Booster gauges when the GPU list is empty | GameTools_Dream.apk | [GameTools_Dream.apk/game-booster-empty-gpu.patch](GameTools_Dream.apk/game-booster-empty-gpu.patch) |
+| Request language packs as the S23 model | SecSettings.apk | [SecSettings.apk/language-pack-model.patch](SecSettings.apk/language-pack-model.patch) |
+| Report the AuthFramework tamper check as not tampered | AuthFramework.apk | [AuthFramework.apk/samsung-pass-tamper-check.patch](AuthFramework.apk/samsung-pass-tamper-check.patch) |
+| Report the Samsung Pass root check as not rooted | SamsungPass.apk | [SamsungPass.apk/samsung-pass-root-check.patch](SamsungPass.apk/samsung-pass-root-check.patch) |

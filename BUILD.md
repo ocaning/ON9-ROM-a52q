@@ -1,6 +1,6 @@
 # Building ON9 yourself
 
-These are the steps I use to put ON9 1.5 together. They are for people who have worked on Android system images before. No script here runs all of them for you.
+These are the steps I use to put ON9 1.8 together. They are for people who have worked on Android system images before. No script here runs all of them for you.
 
 Everything is provided as is, without any warranty. You do this at your own risk.
 
@@ -112,7 +112,7 @@ dex2oat64 --runtime-arg -Xgc:CMC --android-root=/system \
 
 The 39 JAR files of the APEX modules on the boot class path go into an extension of that image, `boot-framework-adservices`. It is built the same way, with `--boot-image=/system/framework/boot.art`, `--single-image` and the profiles in the modules.
 
-Last come the files that Samsung ships compiled with any filter except `verify`, plus `SystemUI.apk`, `TouchWizHome_2017.apk` and `SecSettings.apk`. That makes 53 in ON9 1.5. `$ALL` is the whole boot class path. The class loader context and the filter of a stock file are in its old odex, under `classpath` and `compiler-filter`. I use `speed` for the three apps, `services.jar` and `semwifi-service.jar`:
+Last come the files that Samsung ships compiled with any filter except `verify`, plus `SystemUI.apk`, `TouchWizHome_2017.apk` and `SecSettings.apk`. That makes 53 in ON9 1.8. `$ALL` is the whole boot class path. The class loader context and the filter of a stock file are in its old odex, under `classpath` and `compiler-filter`. I use `speed` for the three apps, `services.jar` and `semwifi-service.jar`:
 
 ```
 dex2oat64 --runtime-arg -Xgc:CMC --android-root=/system \
@@ -139,7 +139,7 @@ mkfs.erofs -zlz4hc -T 0 --mount-point=/system --fs-config-file=system_fs_config 
   --file-contexts=system_file_contexts system.img system/
 ```
 
-All four images must fit in the super partition of the A52: 10385096704 bytes, with a group limit of 10380902400 bytes. In ON9 1.5, `system` is 7094951936 bytes and `product` 1493573632 bytes.
+All four images must fit in the super partition of the A52: 10385096704 bytes, with a group limit of 10380902400 bytes. In ON9 1.8, `system` is 7094317056 bytes and `product` 1493573632 bytes.
 
 ## 9. Build the kernel
 
@@ -165,8 +165,8 @@ The images are placed on the super partition in the order `system`, `vendor`, `p
 
 ```
 bicim=2
-ad=ON9 1.5
-surum_kodu=10500
+ad=ON9 1.8
+surum_kodu=10800
 super_boy=10385096704
 boot_boy=100663296
 boot_sha=...

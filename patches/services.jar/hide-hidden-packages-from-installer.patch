@@ -1,0 +1,18 @@
+# Hide hidden packages from PackageInstaller session validation
+#
+# Duck's PackageInstaller session validation (MODE_INHERIT_EXISTING) could prove that a hidden package exists. At the start of createSession, if Kanca.gizle(callingUid, appPackageName) is true, it returns -1 before opening a session. Only the hidden package and caller pair is affected.
+#
+# Target: system:/system/framework/services.jar
+
+Class: com/android/server/pm/PackageInstallerService
+Method: createSession(Landroid/content/pm/PackageInstaller$SessionParams;Ljava/lang/String;Ljava/lang/String;I)I
+Operation: insert the lines below at the start of the method
++iget-object v0, p1, Landroid/content/pm/PackageInstaller$SessionParams;->appPackageName:Ljava/lang/String;
++invoke-static {}, Landroid/os/Binder;->getCallingUid()I
++move-result v1
++invoke-static {v1, v0}, Lio/on9/Kanca;->gizle(ILjava/lang/String;)Z
++move-result v0
++if-eqz v0, :cond_on9_paket_gizle
++const/4 v0, -0x1
++return v0
++:cond_on9_paket_gizle
