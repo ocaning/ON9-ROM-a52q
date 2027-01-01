@@ -55,7 +55,7 @@ java -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 --release --min-api 33 --lib "
   --classpath out/stubs --output out $(find out/core -name '*.class')
 ```
 
-The smali classes in `light` go into `services.jar`, and the ones in `quickpanel` into `SystemUI.apk`.
+The `TzUtil` class in `core/smali` goes into `framework.jar`; it shadows Samsung's class with the same name. The smali classes in `light` go into `services.jar`, and the ones in `quickpanel` into `SystemUI.apk`. Build `src/cloak/on9_cloak.c` as a freestanding aarch64 binary and install it as `/system/bin/on9_cloak`.
 
 Build each folder in `overlays` with `aapt2`, then align it with `zipalign` and sign it with your own key:
 
